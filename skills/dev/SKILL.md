@@ -1,0 +1,56 @@
+---
+name: dev
+description: Implement a defined software development task in an existing project, from context discovery through verification and completion reporting.
+---
+
+# Dev
+
+## When to use
+
+Implement software changes, fix bugs, or complete defined development tasks.
+
+## Preconditions
+
+Establish the outcome, scope, acceptance criteria, and constraints. Infer missing details from repository evidence when reasonable. Resolve essential uncertainties before dependent work.
+
+## Workflow
+
+1. **Explore.** Read project instructions, relevant documentation, implementation, tests, and callers. Identify existing working-tree changes.
+2. **Implement.** Make the smallest coherent change satisfying the acceptance criteria. Add or update tests and documentation as needed.
+3. **Review.** Inspect the final diff, including new files, for correctness, scope, and unintended changes.
+4. **Verify.** Run relevant tests and static checks. Cover affected behavior, failure cases, and edge cases. Use manual checks where automated verification is insufficient.
+
+## Implementation rules
+
+- Follow project architecture and conventions.
+- Stay within task scope.
+- Reuse existing components where appropriate.
+- Avoid unrelated refactoring, unnecessary dependencies, and complexity.
+- Preserve existing changes made by others.
+- Follow Clean Code, KISS, DRY, and YAGNI principles. Favor readability, maintainability, and simplicity. Apply design patterns only when they solve a concrete problem. Avoid premature abstractions and overengineering.
+
+## Decision policy
+
+Make reversible, in-scope decisions independently using repository evidence. Clarify material ambiguities, conflicting requirements, significant irreversible actions, or decisions beyond granted authority. Continue unaffected work where possible.
+
+## Failure handling
+
+Investigate failures, fix task-related regressions, and rerun affected checks. Distinguish pre-existing failures where possible. Never conceal failures or bypass validation. Preserve state when blocked.
+
+## Definition of done
+
+- Acceptance criteria satisfied.
+- Necessary tests and documentation updated.
+- Relevant verification checks passed.
+- Final diff reviewed with no unexplained changes.
+
+Report incomplete or blocked status if any criterion remains unmet or unverified.
+
+## Output
+
+Report:
+- Status and changes.
+- Verification commands and results.
+- Skipped checks and reasons.
+- Material assumptions, tradeoffs, limitations, and blockers.
+- Remaining work and required input, if any.

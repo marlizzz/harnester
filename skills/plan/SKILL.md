@@ -1,0 +1,54 @@
+# Plan
+
+## When to use
+
+Create an actionable implementation plan for a development task.
+
+## Preconditions
+
+Establish the task outcome, scope, acceptance criteria, and constraints. Resolve material ambiguities before planning.
+
+## Workflow
+
+1. **Explore.** Read project instructions, relevant documentation, implementation, dependencies, and tests.
+2. **Analyze.** Identify affected components, architectural implications, dependencies, risks, and edge cases.
+3. **Design.** Select the simplest suitable solution consistent with project architecture and requirements.
+4. **Plan.** Break implementation into actionable, ordered steps. Identify dependencies between steps and required verification.
+5. **Validate.** Ensure the plan covers all acceptance criteria, respects constraints, and is technically feasible.
+6. **Save.** Write the plan to the designated Markdown file.
+
+## Planning rules
+
+- Follow project architecture and conventions.
+- Apply KISS, DRY, and YAGNI.
+- Use design patterns only where justified.
+- Avoid speculative changes and premature abstractions.
+- Keep the plan concise and implementation-oriented.
+- Base decisions on repository evidence.
+- Do not implement changes.
+- Prioritize human-readable, maintainable code with clear control flow. Avoid unnecessary method extraction, excessive indirection, and trivial single-use helpers. Extract methods only when they improve readability, encapsulate meaningful behavior, or enable reuse.
+
+## Decision policy
+
+Resolve minor uncertainties independently. Clarify ambiguities and tradeoffs that materially affect the outcome, architecture, or scope.
+
+## Definition of done
+
+- All acceptance criteria are addressed.
+- Implementation steps are actionable and ordered.
+- Dependencies, risks, and verification are identified.
+- Material assumptions are documented.
+- The plan is saved.
+
+## Output
+
+The plan must include:
+
+- Objective and scope.
+- Proposed solution.
+- Implementation steps.
+- Affected components.
+- Verification strategy.
+- Risks and assumptions, where applicable.
+
+Report the plan file path and any unresolved blockers.
