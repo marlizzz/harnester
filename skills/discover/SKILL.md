@@ -26,8 +26,8 @@ an existing profile's ownership is ambiguous, ask before writing.
 2. Identify languages, frameworks, package managers, services, relevant paths,
    and install, run, test, lint, format, and migration commands. Record versions
    only when supported by evidence; distinguish a declared constraint from an
-   installed version. Identify test requirements only when supported by project
-   configuration or documentation.
+   installed version. Capture available testing frameworks, commands,
+   configuration, and environment requirements only when supported by evidence.
 3. Generate or update `project.yaml` at the project root using the schema below.
    Preserve supported existing facts and unrelated extensions; update stale facts
    when evidence is clear. Do not silently overwrite conflicting user changes.

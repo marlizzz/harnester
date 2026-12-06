@@ -48,7 +48,9 @@ The plan must include:
 - Proposed solution.
 - Implementation steps.
 - Affected components.
-- Verification strategy.
+- Testing strategy proportional to scope and risk: relevant test types,
+  scenarios, edge cases, regression risks, verification commands, and success
+  criteria.
 - Risks and assumptions, where applicable.
 
 Report the plan file path and any unresolved blockers.

@@ -18,7 +18,7 @@ Establish the outcome, scope, acceptance criteria, and constraints. Infer missin
 1. **Explore.** Read project instructions, relevant documentation, implementation, tests, and callers. Identify existing working-tree changes.
 2. **Implement.** Make the smallest coherent change satisfying the acceptance criteria. Add or update tests and documentation as needed.
 3. **Review.** Inspect the final diff, including new files, for correctness, scope, and unintended changes.
-4. **Verify.** Run relevant tests and static checks. Cover affected behavior, failure cases, and edge cases. Use manual checks where automated verification is insufficient.
+4. **Verify.** Use discovered commands and project conventions to run relevant tests and static checks after implementation and each revision. Use manual checks where automated verification is insufficient.
 
 ## Implementation rules
 
@@ -28,6 +28,12 @@ Establish the outcome, scope, acceptance criteria, and constraints. Infer missin
 - Avoid unrelated refactoring, unnecessary dependencies, and complexity.
 - Preserve existing changes made by others.
 - Follow Clean Code, KISS, DRY, and YAGNI principles. Favor readability, maintainability, and simplicity. Apply design patterns only when they solve a concrete problem. Avoid premature abstractions and overengineering.
+
+## Testing
+
+- Add or update tests where appropriate for changed observable behavior and contracts, covering relevant positive, negative, boundary, and regression cases. Prefer deterministic, isolated, readable, maintainable tests.
+- Avoid trivial or redundant tests, tests of private details without a meaningful contract, excessive mocking, tests that replicate production implementation, flaky tests, unnecessary external dependencies, and tests written solely for coverage.
+- Never weaken assertions, skip, or remove tests merely to pass; change expected results only when requirements justify it. Never fabricate results or claim unexecuted tests passed. Do not use production resources or real user data without explicit authorization.
 
 ## Decision policy
 
@@ -52,5 +58,6 @@ Report:
 - Status and changes.
 - Verification commands and results.
 - Skipped checks and reasons.
+- Failures and unverified behavior.
 - Material assumptions, tradeoffs, limitations, and blockers.
 - Remaining work and required input, if any.

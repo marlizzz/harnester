@@ -25,6 +25,7 @@ Execute a development task using Harnester skills sequentially.
 - Respect `max_plan_revisions` and `max_review_revisions`.
 - Default to 3 revisions per loop if not configured.
 - Stop and report unresolved findings when a limit is reached.
+- Require relevant verification after implementation and every implementation revision.
 - Report final results.
 
 ## State Management
@@ -49,7 +50,7 @@ Store each task's state in `tasks/<task-id>/task-state.json`.
 - Register artifacts immediately after creation.
 - Register resource allocation intent before creation.
 - Update resource status after allocation or release.
-- Record blockers and failures.
+- Record blockers and failures, including failed or unexecuted required verification, in `workflow.blockers`.
 - Update `updated_at` on every write.
 - Validate state before each write.
 - Use atomic writes.
@@ -58,5 +59,5 @@ Store each task's state in `tasks/<task-id>/task-state.json`.
 ### Completion
 
 - Record cleanup results.
-- Mark the task completed only after successful verification and cleanup.
+- Mark the task completed only after all required verification passes and cleanup succeeds; failed or unexecuted required checks prevent completion.
 - Preserve the final task state.

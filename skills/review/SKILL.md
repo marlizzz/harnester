@@ -24,7 +24,7 @@ Establish the task scope, acceptance criteria, project instructions, and changes
 - **Reliability:** error handling, edge cases, concurrency, and resource management.
 - **Security:** authorization, input validation, vulnerabilities, and sensitive data exposure.
 - **Performance:** inefficient algorithms, redundant operations, queries, and resource usage.
-- **Testing:** meaningful coverage, test correctness, and missing scenarios.
+- **Testing:** changed behavior and regression coverage; meaningful, correct assertions; isolation, determinism, readability, and maintainability; excessive mocking or coupling to implementation; unauthorized weakening or removal of tests.
 - **Compatibility:** breaking changes, contracts, and backward compatibility.
 - **Scope:** unrelated changes, unnecessary dependencies, and refactoring.
 
