@@ -2,6 +2,8 @@
 
 Follow user requests and applicable project instructions. Use the simplest sufficient workflow.
 
+All Harnester paths are relative to the directory containing this AGENTS.md unless specified otherwise.
+
 ## Project Profile
 
 Read `project.yaml` at the project root if present. Use it for structure, stack, dependencies, services, and commands. Verify missing, stale, conflicting, or consequential facts against the repository. Listed commands imply neither execution nor safety. Never invent facts.
