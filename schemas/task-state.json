@@ -1,0 +1,199 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harnester Task State",
+  "description": "Persistent task state used to track workflow execution, recover interrupted tasks, and clean up allocated resources.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "task_id",
+    "description",
+    "status",
+    "created_at",
+    "updated_at",
+    "workflow",
+    "artifacts",
+    "resources",
+    "cleanup"
+  ],
+  "properties": {
+    "version": {
+      "description": "Task state schema version.",
+      "type": "integer",
+      "const": 1
+    },
+    "task_id": {
+      "description": "Unique task identifier matching the task directory name. Use kebab-case.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "description": {
+      "description": "Original task objective and relevant user requirements. Preserve sufficient context to resume the task in another session.",
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "description": "Task lifecycle status. Pending: not started. In progress: execution started but not finished. Blocked: requires external action or clarification. Failed: execution terminated unsuccessfully. Completed: execution, verification, and cleanup succeeded. Cancelled: explicitly abandoned.",
+      "enum": [
+        "pending",
+        "in_progress",
+        "blocked",
+        "failed",
+        "completed",
+        "cancelled"
+      ]
+    },
+    "created_at": {
+      "description": "Task creation timestamp in UTC. Set once and preserve.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "description": "UTC timestamp of the most recent state update.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "workflow": {
+      "description": "Workflow execution progress and recovery information.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current_step",
+        "completed_steps",
+        "plan_revisions",
+        "review_revisions",
+        "blockers"
+      ],
+      "properties": {
+        "current_step": {
+          "description": "Currently executing or interrupted workflow step. Null when no step is active.",
+          "enum": [
+            "discover",
+            "plan",
+            "critique",
+            "dev",
+            "review",
+            "resolve",
+            "cleanup",
+            null
+          ]
+        },
+        "completed_steps": {
+          "description": "Successfully completed workflow steps in execution order. Repeated steps are allowed for revision loops.",
+          "type": "array",
+          "items": {
+            "enum": [
+              "discover",
+              "plan",
+              "critique",
+              "dev",
+              "review",
+              "resolve",
+              "cleanup"
+            ]
+          }
+        },
+        "plan_revisions": {
+          "description": "Number of plan revision iterations started following critique. Excludes initial planning.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "review_revisions": {
+          "description": "Number of implementation revision iterations started following review. Excludes initial implementation.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "blockers": {
+          "description": "Unresolved issues preventing workflow execution or completion. Empty when none exist.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "description": "Existing task artifacts. Paths are relative to the directory containing task-state.json. Register artifacts only after creation.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "plan": {
+          "description": "Implementation plan produced and maintained by the plan skill.",
+          "const": "plan.md"
+        },
+        "critique": {
+          "description": "Latest plan assessment produced by the critique skill.",
+          "const": "critique.md"
+        },
+        "review": {
+          "description": "Latest implementation assessment produced by the review skill.",
+          "const": "review.md"
+        }
+      }
+    },
+    "resources": {
+      "description": "Registry of task-owned resources requiring lifecycle management or cleanup. Register allocation intent before creation and update after allocation or release. Exclude unrelated project resources.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "identifier",
+          "status",
+          "metadata"
+        ],
+        "properties": {
+          "type": {
+            "description": "Resource category, such as branch, worktree, container, process, database, port, lock, or temporary_file.",
+            "type": "string"
+          },
+          "identifier": {
+            "description": "Planned or actual resource identifier sufficient to locate and manage the resource.",
+            "type": "string"
+          },
+          "status": {
+            "description": "Allocating: creation intended but not confirmed. Allocated: creation confirmed. Released: resource removed or reservation released.",
+            "enum": [
+              "allocating",
+              "allocated",
+              "released"
+            ]
+          },
+          "metadata": {
+            "description": "Resource-specific information required for recovery, ownership verification, and safe cleanup. Never include secrets.",
+            "type": "object"
+          }
+        }
+      }
+    },
+    "cleanup": {
+      "description": "Cleanup execution state. Cleanup must be idempotent and limited to task-owned disposable resources.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "errors"
+      ],
+      "properties": {
+        "status": {
+          "description": "Pending: cleanup not started. In progress: cleanup started. Completed: all required cleanup succeeded. Failed: cleanup terminated with unresolved errors.",
+          "enum": [
+            "pending",
+            "in_progress",
+            "completed",
+            "failed"
+          ]
+        },
+        "errors": {
+          "description": "Unresolved cleanup errors containing sufficient information for retry. Empty when none exist.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

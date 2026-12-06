@@ -26,3 +26,37 @@ Execute a development task using Harnester skills sequentially.
 - Default to 3 revisions per loop if not configured.
 - Stop and report unresolved findings when a limit is reached.
 - Report final results.
+
+## State Management
+
+Read `schemas/task-state.json` from the Harnester root.
+Use it as the source of truth for state structure and semantics.
+
+Store each task's state in `tasks/<task-id>/task-state.json`.
+
+### Initialization
+
+- For a new task, generate a unique task ID and initialize state.
+- For an existing task, load its state.
+- Validate state against the schema.
+- Reconcile saved state with actual repository state before resuming.
+- Continue from the interrupted or next unfinished step.
+
+### Persistence
+
+- Persist state before and after each workflow step.
+- Record the current step, completed steps, and revision counters.
+- Register artifacts immediately after creation.
+- Register resource allocation intent before creation.
+- Update resource status after allocation or release.
+- Record blockers and failures.
+- Update `updated_at` on every write.
+- Validate state before each write.
+- Use atomic writes.
+- Preserve state on interruption or failure.
+
+### Completion
+
+- Record cleanup results.
+- Mark the task completed only after successful verification and cleanup.
+- Preserve the final task state.
