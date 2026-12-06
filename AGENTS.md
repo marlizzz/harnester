@@ -22,6 +22,7 @@ Roles:
 - `dev`: implement and verify.
 - `review`: independently assess changes.
 - `resolve`: evaluate and address findings.
+- `cleanup`: safely release task-owned temporary resources.
 
 ## Workflow
 

@@ -1,6 +1,6 @@
 ---
 name: workflow
-description: Execute a development task sequentially using Harnester's discovery, planning, critique, development, review, and resolution skills.
+description: Execute a development task sequentially using Harnester's discovery, planning, critique, development, review, resolution, and cleanup skills.
 ---
 
 # Workflow
@@ -15,6 +15,7 @@ Execute a development task using Harnester skills sequentially.
 4. **Dev.** Read the approved plan, implement and verify.
 5. **Review.** Assess the implementation.
 6. **Resolve.** Evaluate review findings. Return accepted findings to `dev` for implementation. Repeat review until no actionable findings remain.
+7. **Cleanup.** After successful execution, use `cleanup` to release eligible task-owned resources.
 
 ## Rules
 
@@ -26,6 +27,7 @@ Execute a development task using Harnester skills sequentially.
 - Default to 3 revisions per loop if not configured.
 - Stop and report unresolved findings when a limit is reached.
 - Require relevant verification after implementation and every implementation revision.
+- On explicit task cancellation, invoke `cleanup` and preserve the cancelled status. Preserve resources needed to resume interrupted or blocked tasks. Cleanup can be retried independently.
 - Report final results.
 
 ## State Management
