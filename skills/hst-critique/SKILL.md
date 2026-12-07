@@ -22,19 +22,22 @@ Establish the task scope, acceptance criteria, project context, and proposed pla
 3. **Challenge.** Identify overlooked requirements, incorrect assumptions, unnecessary complexity, risks, and viable simpler alternatives.
 4. **Report.** Produce prioritized, evidence-based, actionable findings.
 
-## Critique criteria
+## Assessment Criteria
 
-- **Completeness:** requirements, acceptance criteria, and affected components.
-- **Feasibility:** technical assumptions, dependencies, and implementation constraints.
-- **Architecture:** boundaries, responsibilities, contracts, and project conventions.
-- **Simplicity:** KISS, DRY, YAGNI, premature abstractions, and unnecessary design patterns.
-- **Reliability:** failure scenarios, edge cases, concurrency, and data integrity.
-- **Security:** vulnerabilities and sensitive data handling.
-- **Performance:** potential bottlenecks and resource implications.
-- **Compatibility:** regressions, breaking changes, and migration requirements.
-- **Verification:** sufficient and meaningful testing strategy.
-- **Actionability:** clear implementation steps, ordering, and dependencies.
-- **Scope:** unnecessary changes and unrelated work.
+Validate the plan against the task requirements and actual codebase. Assess:
+
+- Requirements completeness and acceptance criteria.
+- Technical feasibility and correctness.
+- Accuracy of repository references and assumptions.
+- Completeness of affected files, components, and interfaces.
+- Architectural consistency and reuse of existing functionality.
+- Unnecessary complexity, abstractions, and scope expansion.
+- Dependencies, integration points, and implementation sequencing.
+- Regression, reliability, compatibility, security, and performance risks.
+- Test strategy and verification sufficiency.
+- Implementation readiness: another agent can execute without significant redesign.
+
+Challenge assumptions and technical decisions with repository evidence. A plan that only restates requirements does not merit approval.
 
 ## Rules
 
@@ -51,15 +54,22 @@ Establish the task scope, acceptance criteria, project context, and proposed pla
 - Findings are justified, prioritized, and actionable.
 - Unresolved assumptions and limitations are documented.
 
-## Output
+## Output Format
 
-For each finding, report:
+Report **Approved** or **Changes Requested**, counts of current actionable findings by severity and total, assessed scope, findings, and assessment limitations and unresolved assumptions. Report blockers explicitly and withhold approval when assessment is blocked. Approve only when no actionable findings remain and assessment supports approval. Zero findings is valid.
 
-- Severity (P0–P3).
-- Relevant plan section.
-- Problem and impact.
-- Recommended correction.
+For each evidence-based, actionable finding, provide:
 
-Provide an overall verdict: **Approved**, **Revision required**, or **Blocked**.
+- ID and title, starting with `C-001`, `C-002`, etc.
+- Severity: Critical, High, Medium, or Low.
+- Location: plan section and relevant repository references.
+- Problem, implementation impact, and actionable recommendation.
 
-If no actionable issues are found, state that explicitly.
+Severity definitions:
+
+- **Critical:** fundamentally invalid or unsafe approach.
+- **High:** likely implementation failure, major regression, or unmet requirement.
+- **Medium:** significant design weakness, ambiguity, or maintainability risk.
+- **Low:** minor improvement with limited impact.
+
+Keep stable IDs across iterations. Preserve earlier findings and append their resolution status and rationale. Keep resolved findings in the history and out of current actionable counts.

@@ -123,11 +123,11 @@
           "const": "plan.md"
         },
         "critique": {
-          "description": "Latest plan assessment produced by the hst-critique skill.",
+          "description": "Plan assessment and finding history maintained across critique rounds.",
           "const": "critique.md"
         },
         "review": {
-          "description": "Latest implementation assessment produced by the hst-review skill.",
+          "description": "Implementation review and finding resolution history maintained across review rounds.",
           "const": "review.md"
         }
       }

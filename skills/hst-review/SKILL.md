@@ -57,15 +57,53 @@ Establish the task scope, acceptance criteria, project instructions, and changes
 - Findings are supported by evidence and classified by severity.
 - Verification limitations are documented.
 
-## Output
+## Output Format
 
-Report findings in descending severity. For each finding, include:
+Use this structure. The findings below illustrate the format. Report only actual findings in descending severity and keep their IDs stable across iterations. Count current actionable findings only. Use **Approved**, **Changes Requested**, or **Blocked** as the verdict. State explicitly when there are no actionable findings.
 
-- Severity and title.
-- File and line reference.
-- Problem and impact.
-- Recommended correction.
+```markdown
+# Implementation Review
 
-Include verification results, limitations, and an overall verdict: **Approved**, **Changes required**, or **Blocked**.
+## Summary
 
-If no actionable issues are found, state that explicitly.
+Verdict: Changes Requested
+
+Findings:
+- Critical: 0
+- High: 0
+- Medium: 2
+- Low: 0
+
+## Reviewed Scope
+
+- Correctness
+- Requirements compliance
+- Architecture
+- Maintainability
+- Regression risks
+- Security
+- Performance
+- Test quality
+
+## Findings
+
+### R-001: Unintended CSS selector scope
+
+- Severity: Medium
+- Location: <file>:<line>
+- Problem: ...
+- Impact: ...
+- Recommendation: ...
+
+### R-002: Incorrect event propagation
+
+- Severity: Medium
+- Location: <file>:<line>
+- Problem: ...
+- Impact: ...
+- Recommendation: ...
+
+## Verification Limitations
+
+List checks run, results, and what remains unverified.
+```

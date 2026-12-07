@@ -40,4 +40,4 @@ Establish the task scope, acceptance criteria, project context, and review findi
 
 ## Output
 
-Report each finding's disposition, justification, changes made, verification results, and remaining blockers.
+Record each finding by ID in the review history. Include its disposition (Accepted, Rejected, or Deferred), evidence and rationale, changes made, verification results, resolution status, and remaining blockers. Preserve the original finding. Acceptance alone does not resolve a finding. Record a fix as resolved only after verification.

@@ -53,12 +53,17 @@ Resolve minor uncertainties independently. Clarify ambiguities and tradeoffs tha
 The plan must include:
 
 - Objective and scope.
-- Proposed solution.
+- Implementation Design (see below).
 - Implementation steps.
-- Affected components.
-- Testing strategy proportional to scope and risk: relevant test types,
-  scenarios, edge cases, regression risks, verification commands, and success
-  criteria.
 - Risks and assumptions, where applicable.
 
 Report the plan file path and any unresolved blockers.
+
+## Implementation Design
+
+- Identify affected files, modules, components, classes, and functions using concrete repository references.
+- Describe the proposed changes, how they interact, and existing functionality to reuse.
+- Describe relevant data flow, interfaces, and dependencies.
+- Justify significant technical decisions and trade-offs.
+- Specify concrete test scenarios, edge cases, regression risks, verification commands, and success criteria proportional to scope and risk.
+- Give another agent enough detail to implement the plan without repeating the design process.

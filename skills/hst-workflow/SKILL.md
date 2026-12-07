@@ -31,6 +31,8 @@ Always run `check-jsonschema --check-metaschema "$shared_root/schemas/task-state
 
 - Read each skill before execution.
 - Pass relevant artifacts and findings between steps.
+- Keep `critique.md` and `review.md` as histories in the task directory. Append each round with its verdict, current counts, and new or updated findings. Preserve earlier entries and IDs, including resolved findings. Resume the next ID after the highest recorded ID in each history.
+- After plan revisions, record the disposition and rationale for each critique ID and have critique verify the resolution. After implementation review, append resolve's per-ID decisions and evidence to `review.md`. Reassess open findings in the next round and retain their IDs.
 - Complete each stage before proceeding.
 - Load shared `settings.yaml` and apply project overrides per the shared instructions.
 - Respect `max_plan_revisions` and `max_review_revisions`.
