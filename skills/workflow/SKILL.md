@@ -7,9 +7,16 @@ description: Execute a development task sequentially using Harnester's discovery
 
 Execute a development task using Harnester skills sequentially.
 
+## Preflight
+
+Before creating or resuming task state, resolve both roots and read `init`.
+Check its prerequisites, including installed files, settings, instruction
+references, runtime directory, Git exclusions where applicable, and profile.
+Invoke `init` if setup is incomplete. Stop if prerequisites remain unmet.
+
 ## Steps
 
-1. **Discover.** Create the project profile if missing.
+1. **Discover.** Use the project profile ensured by preflight.
 2. **Plan.** Produce and save an implementation plan.
 3. **Critique.** Assess the plan. Return actionable findings to `plan` for revision. Repeat until approved.
 4. **Dev.** Read the approved plan, implement and verify.
@@ -22,7 +29,7 @@ Execute a development task using Harnester skills sequentially.
 - Read each skill before execution.
 - Pass relevant artifacts and findings between steps.
 - Complete each stage before proceeding.
-- Read `settings.yaml` from the Harnester root directory. If missing, use default settings.
+- Read `settings.yaml` from the Harnester root directory.
 - Respect `max_plan_revisions` and `max_review_revisions`.
 - Default to 3 revisions per loop if not configured.
 - Stop and report unresolved findings when a limit is reached.

@@ -16,6 +16,7 @@ Discover available runtime and installed Harnester skills. For local skills, rea
 
 Roles:
 
+- `init`: prepare a target project for Harnester workflows.
 - `discover`: inspect project and maintain profile.
 - `plan`: produce implementation plan.
 - `critique`: assess plan.
