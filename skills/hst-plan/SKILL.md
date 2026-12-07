@@ -1,3 +1,8 @@
+---
+name: hst-plan
+description: Create an actionable implementation plan for a development task.
+---
+
 # Plan
 
 ## When to use

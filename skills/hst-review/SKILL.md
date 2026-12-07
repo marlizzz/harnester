@@ -1,3 +1,8 @@
+---
+name: hst-review
+description: Review software changes against requirements and project standards.
+---
+
 # Review
 
 ## When to use

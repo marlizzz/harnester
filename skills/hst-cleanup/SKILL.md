@@ -1,5 +1,5 @@
 ---
-name: cleanup
+name: hst-cleanup
 description: Safely release registered task-owned temporary resources after a Harnester task, or retry cleanup for an existing task.
 ---
 

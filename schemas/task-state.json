@@ -119,15 +119,15 @@
       "additionalProperties": false,
       "properties": {
         "plan": {
-          "description": "Implementation plan produced and maintained by the plan skill.",
+          "description": "Implementation plan produced and maintained by the hst-plan skill.",
           "const": "plan.md"
         },
         "critique": {
-          "description": "Latest plan assessment produced by the critique skill.",
+          "description": "Latest plan assessment produced by the hst-critique skill.",
           "const": "critique.md"
         },
         "review": {
-          "description": "Latest implementation assessment produced by the review skill.",
+          "description": "Latest implementation assessment produced by the hst-review skill.",
           "const": "review.md"
         }
       }

@@ -1,3 +1,8 @@
+---
+name: hst-critique
+description: Evaluate an implementation plan before development.
+---
+
 # Critique
 
 ## When to use

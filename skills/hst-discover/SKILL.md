@@ -1,5 +1,5 @@
 ---
-name: discover
+name: hst-discover
 description: Inspect a project and generate or update its language-agnostic project.yaml profile for agents and orchestrators.
 ---
 

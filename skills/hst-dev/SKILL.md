@@ -1,5 +1,5 @@
 ---
-name: dev
+name: hst-dev
 description: Implement a defined software development task in an existing project, from context discovery through verification and completion reporting.
 ---
 

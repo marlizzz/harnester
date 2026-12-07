@@ -8,7 +8,7 @@ All Harnester paths are relative to the directory containing this AGENTS.md unle
 
 Read `project.yaml` at the project root if present. Use it for structure, stack, dependencies, services, and commands. Verify missing, stale, conflicting, or consequential facts against the repository. Listed commands imply neither execution nor safety. Never invent facts.
 
-Use `discover` when requested or needed to create or refresh the profile. Report unresolved conflicts. Architecture and coding conventions belong in `AGENTS.md`.
+Use `hst-discover` when requested or needed to create or refresh the profile. Report unresolved conflicts. Architecture and coding conventions belong in `AGENTS.md`.
 
 ## Skills
 
@@ -16,23 +16,24 @@ Discover available runtime and installed Harnester skills. For local skills, rea
 
 Roles:
 
-- `init`: prepare a target project for Harnester workflows.
-- `discover`: inspect project and maintain profile.
-- `plan`: produce implementation plan.
-- `critique`: assess plan.
-- `dev`: implement and verify.
-- `review`: independently assess changes.
-- `resolve`: evaluate and address findings.
-- `cleanup`: safely release task-owned temporary resources.
+- `hst-workflow`: run the full development workflow.
+- `hst-init`: prepare a target project for Harnester workflows.
+- `hst-discover`: inspect project and maintain profile.
+- `hst-plan`: produce implementation plan.
+- `hst-critique`: assess plan.
+- `hst-dev`: implement and verify.
+- `hst-review`: independently assess changes.
+- `hst-resolve`: evaluate and address findings.
+- `hst-cleanup`: safely release task-owned temporary resources.
 
 ## Workflow
 
 Establish objective, scope, constraints, and acceptance criteria. Inspect relevant context.
 
-- Simple tasks: `dev`.
-- Design or sequencing: `plan` before `dev`.
-- Plan assessment: `critique` when warranted or requested.
-- Change assessment: `review` and `resolve` when warranted or requested.
+- Simple tasks: `hst-dev`.
+- Design or sequencing: `hst-plan` before `hst-dev`.
+- Plan assessment: `hst-critique` when warranted or requested.
+- Change assessment: `hst-review` and `hst-resolve` when warranted or requested.
 
 Parallel execution requires runtime support and authorization.
 

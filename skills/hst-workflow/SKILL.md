@@ -1,5 +1,5 @@
 ---
-name: workflow
+name: hst-workflow
 description: Execute a development task sequentially using Harnester's discovery, planning, critique, development, review, resolution, and cleanup skills.
 ---
 
@@ -9,20 +9,20 @@ Execute a development task using Harnester skills sequentially.
 
 ## Preflight
 
-Before creating or resuming task state, resolve both roots and read `init`.
+Before creating or resuming task state, resolve both roots and read `hst-init`.
 Check its prerequisites, including installed files, settings, instruction
 references, runtime directory, Git exclusions where applicable, and profile.
-Invoke `init` if setup is incomplete. Stop if prerequisites remain unmet.
+Invoke `hst-init` if setup is incomplete. Stop if prerequisites remain unmet.
 
 ## Steps
 
-1. **Discover.** Use the project profile ensured by preflight.
-2. **Plan.** Produce and save an implementation plan.
-3. **Critique.** Assess the plan. Return actionable findings to `plan` for revision. Repeat until approved.
-4. **Dev.** Read the approved plan, implement and verify.
-5. **Review.** Assess the implementation.
-6. **Resolve.** Evaluate review findings. Return accepted findings to `dev` for implementation. Repeat review until no actionable findings remain.
-7. **Cleanup.** After successful execution, use `cleanup` to release eligible task-owned resources.
+1. **`hst-discover`.** Use the project profile ensured by preflight.
+2. **`hst-plan`.** Produce and save an implementation plan.
+3. **`hst-critique`.** Assess the plan. Return actionable findings to `hst-plan` for revision. Repeat until approved.
+4. **`hst-dev`.** Read the approved plan, implement and verify.
+5. **`hst-review`.** Assess the implementation.
+6. **`hst-resolve`.** Evaluate review findings. Return accepted findings to `hst-dev` for implementation. Repeat review until no actionable findings remain.
+7. **`hst-cleanup`.** After successful execution, use `hst-cleanup` to release eligible task-owned resources.
 
 ## Rules
 
@@ -34,7 +34,7 @@ Invoke `init` if setup is incomplete. Stop if prerequisites remain unmet.
 - Default to 3 revisions per loop if not configured.
 - Stop and report unresolved findings when a limit is reached.
 - Require relevant verification after implementation and every implementation revision.
-- On explicit task cancellation, invoke `cleanup` and preserve the cancelled status. Preserve resources needed to resume interrupted or blocked tasks. Cleanup can be retried independently.
+- On explicit task cancellation, invoke `hst-cleanup` and preserve the cancelled status. Preserve resources needed to resume interrupted or blocked tasks. Cleanup can be retried independently.
 - Report final results.
 
 ## State Management
