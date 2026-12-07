@@ -15,6 +15,7 @@ Before creating or resuming task state, resolve both roots and read `hst-init`.
 Check its prerequisites, including installed files, settings, instruction
 references, runtime directory, Git exclusions where applicable, and profile.
 Invoke `hst-init` if setup is incomplete. Stop if prerequisites remain unmet.
+Always run `check-jsonschema --check-metaschema "$shared_root/schemas/task-state.json"` before creating or resuming state, even in initialized projects. If it fails or the command is missing, stop and refer to the README.
 
 ## Steps
 
@@ -50,7 +51,7 @@ Store state and artifacts in the current project's `.harnester/tasks/<task-id>/`
 
 - For a new task, generate a unique task ID and initialize state.
 - For an existing task, load its state.
-- Validate state against the schema.
+- Validate state as described in the shared instructions before using it.
 - Reconcile saved state with actual repository state before resuming.
 - Continue from the interrupted or next unfinished step.
 
@@ -63,8 +64,7 @@ Store state and artifacts in the current project's `.harnester/tasks/<task-id>/`
 - Update resource status after allocation or release.
 - Record blockers and failures, including failed or unexecuted required verification, in `workflow.blockers`.
 - Update `updated_at` on every write.
-- Validate state before each write.
-- Use atomic writes.
+- Validate each proposed state before atomic replacement as described in the shared instructions.
 - Preserve state on interruption or failure.
 
 ### Completion

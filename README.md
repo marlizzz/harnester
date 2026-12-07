@@ -4,6 +4,14 @@ Harnester gives Codex and Claude Code a workflow for planning, writing, testing,
 
 ## Install
 
+Harnester uses `check-jsonschema` to check saved task progress. Install it
+before initializing a project and make sure your agent can run it. For example,
+if you have pipx:
+
+```sh
+pipx install check-jsonschema
+```
+
 Run this in a terminal:
 
 ```sh

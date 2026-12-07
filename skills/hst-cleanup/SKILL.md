@@ -11,7 +11,7 @@ Read shared `../../AGENTS.md` relative to this skill's physical directory for ro
 
 Run independently for an existing task or as part of the workflow. Load and
 validate the current project's `.harnester/tasks/<task-id>/task-state.json`
-against shared `schemas/task-state.json`. Inspect task status, artifacts, resources, and ownership
+using the shared task state validation instructions. Inspect task status, artifacts, resources, and ownership
 metadata. If the task or state is ambiguous or invalid, stop without removal
 and report it. Preserve resources needed to resume interrupted or blocked work.
 

@@ -16,6 +16,11 @@ for role in init discover plan critique dev review resolve cleanup workflow; do
     [ -r "$shared/skills/hst-$role/SKILL.md" ] || fail "Missing skill: hst-$role"
 done
 
+command -v check-jsonschema >/dev/null 2>&1 ||
+    fail "Install check-jsonschema and make it available on PATH (see Harnester README.md)."
+check-jsonschema --check-metaschema "$shared/schemas/task-state.json" ||
+    fail "Cannot validate the Harnester task-state schema."
+
 local_dir=$project/.harnester
 for path in "$local_dir" "$local_dir/tasks"; do
     [ ! -L "$path" ] || fail "Expected a project-local directory: $path"
