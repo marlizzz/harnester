@@ -19,10 +19,11 @@ Establish the task outcome, scope, acceptance criteria, and constraints. Resolve
 
 1. **Explore.** Read project instructions, relevant documentation, implementation, dependencies, and tests.
 2. **Analyze.** Identify affected components, architectural implications, dependencies, risks, and edge cases.
-3. **Design.** Select the simplest suitable solution consistent with project architecture and requirements.
-4. **Plan.** Break implementation into actionable, ordered steps. Identify dependencies between steps and required verification.
-5. **Validate.** Ensure the plan covers all acceptance criteria, respects constraints, and is technically feasible.
-6. **Save.** Write the plan to the designated Markdown file.
+3. **Clarify.** Resolve ambiguities using repository evidence first. Ask the user only about material requirements, business rules, or decisions that cannot be inferred from existing context. Do not proceed with planning until blocking ambiguities are resolved.
+4. **Design.** Select the simplest suitable solution consistent with project architecture and requirements.
+5. **Plan.** Break implementation into actionable, ordered steps. Identify dependencies between steps and required verification.
+6. **Validate.** Ensure the plan covers all acceptance criteria, respects constraints, and is technically feasible.
+7. **Save.** Write the plan to the designated Markdown file.
 
 ## Planning rules
 
