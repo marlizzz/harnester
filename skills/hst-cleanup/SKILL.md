@@ -10,8 +10,8 @@ Read shared `../../AGENTS.md` relative to this skill's physical directory for ro
 ## Preconditions
 
 Run independently for an existing task or as part of the workflow. Load and
-validate the current project's `.harnester/tasks/<task-id>/task-state.json`
-using the shared task state validation instructions. Inspect task status, artifacts, resources, and ownership
+read the current project's `.harnester/tasks/<task-id>/task-state.json`
+using the shared task state instructions. Inspect task status, artifacts, resources, and ownership
 metadata. If the task or state is ambiguous or invalid, stop without removal
 and report it. Preserve resources needed to resume interrupted or blocked work.
 
@@ -33,8 +33,7 @@ and report it. Preserve resources needed to resume interrupted or blocked work.
    errors. Remove resolved errors on retry. Report releases, unresolved resources,
    and blockers.
 
-For every state change, update `updated_at`, validate against the schema, and
-write atomically. Persist each release for idempotent recovery. If persistence
+For every state change, update `updated_at` and write atomically. Persist each release for idempotent recovery. If persistence
 fails, stop further releases and report the resource and failure for retry.
 
 ## Safety

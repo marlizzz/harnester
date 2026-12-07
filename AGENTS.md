@@ -12,9 +12,9 @@ Load shared settings, then overlay keys from optional project `.harnester/settin
 
 Use only `.harnester/tasks/<task-id>/` in the current project for workflow state and artifacts. Validate task IDs against the shared schema. Reject symlinked runtime directories and task paths that escape the current task directory. Standalone skills retain their designated artifact paths unless running within a Harnester task.
 
-## Task state validation
+## Task state
 
-Use `check-jsonschema --schemafile "$shared_root/schemas/task-state.json" "$state_file"` with absolute paths. Validate saved state before relying on it and validate each proposed JSON file before atomically replacing saved state. If validation cannot run or fails, stop and report the error. Preserve existing state.
+Use the shared schema as the reference for task-state fields and status values. Parse saved state as JSON and check the fields an operation relies on. If the file is unreadable or a required value is missing or invalid, stop the affected operation, report the file and problem, and preserve the saved state. Write updates atomically and preserve the existing file if writing fails.
 
 ## Project Profile
 
