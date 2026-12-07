@@ -5,11 +5,13 @@ description: Safely release registered task-owned temporary resources after a Ha
 
 # Cleanup
 
+Read shared `../../AGENTS.md` relative to this skill's physical directory for root and artifact conventions.
+
 ## Preconditions
 
 Run independently for an existing task or as part of the workflow. Load and
-validate `tasks/<task-id>/task-state.json` against `schemas/task-state.json`
-from the Harnester root. Inspect task status, artifacts, resources, and ownership
+validate the current project's `.harnester/tasks/<task-id>/task-state.json`
+against shared `schemas/task-state.json`. Inspect task status, artifacts, resources, and ownership
 metadata. If the task or state is ambiguous or invalid, stop without removal
 and report it. Preserve resources needed to resume interrupted or blocked work.
 

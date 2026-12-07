@@ -2,11 +2,19 @@
 
 Follow user requests and applicable project instructions. Use the simplest sufficient workflow.
 
-All Harnester paths are relative to the directory containing this AGENTS.md unless specified otherwise.
+## Roots
+
+Resolve the invoked skill's physical directory (follow registration symlinks). Its grandparent is the shared Harnester root. Read shared instructions, skills, schemas, and default `settings.yaml` there.
+
+Use the requested target project root, or the Git root of the session when unambiguous. Read its root instructions and nested instructions applicable to affected paths. Resolve profile paths and run project commands from the target root. Store project data under its `.harnester/`.
+
+Load shared settings, then overlay keys from optional project `.harnester/settings.yaml` recursively for mappings (other values replace). Preserve both files. Validate the settings you use.
+
+Use only `.harnester/tasks/<task-id>/` in the current project for workflow state and artifacts. Validate task IDs against the shared schema. Reject symlinked runtime directories and task paths that escape the current task directory. Standalone skills retain their designated artifact paths unless running within a Harnester task.
 
 ## Project Profile
 
-Read `project.yaml` at the project root if present. Use it for structure, stack, dependencies, services, and commands. Verify missing, stale, conflicting, or consequential facts against the repository. Listed commands imply neither execution nor safety. Never invent facts.
+Read `.harnester/project.json` in the target project if present. Use it for structure, stack, dependencies, services, and commands. Verify missing, stale, conflicting, or consequential facts against the repository. Listed commands imply neither execution nor safety. Never invent facts.
 
 Use `hst-discover` when requested or needed to create or refresh the profile. Report unresolved conflicts. Architecture and coding conventions belong in `AGENTS.md`.
 

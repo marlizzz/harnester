@@ -5,6 +5,8 @@ description: Validate and address implementation review findings.
 
 # Resolve
 
+Read shared `../../AGENTS.md` relative to this skill's physical directory for root and artifact conventions.
+
 ## When to use
 
 Validate and address review findings.

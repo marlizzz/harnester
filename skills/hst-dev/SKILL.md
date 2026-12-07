@@ -5,6 +5,8 @@ description: Implement a defined software development task in an existing projec
 
 # Dev
 
+Read shared `../../AGENTS.md` relative to this skill's physical directory for root and artifact conventions.
+
 ## When to use
 
 Implement software changes, fix bugs, or complete defined development tasks.

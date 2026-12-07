@@ -5,6 +5,8 @@ description: Evaluate an implementation plan before development.
 
 # Critique
 
+Read shared `../../AGENTS.md` relative to this skill's physical directory for root and artifact conventions.
+
 ## When to use
 
 Evaluate an implementation plan before development.

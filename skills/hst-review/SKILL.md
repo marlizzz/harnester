@@ -5,6 +5,8 @@ description: Review software changes against requirements and project standards.
 
 # Review
 
+Read shared `../../AGENTS.md` relative to this skill's physical directory for root and artifact conventions.
+
 ## When to use
 
 Review software changes for correctness, quality, and compliance with task requirements and project standards.

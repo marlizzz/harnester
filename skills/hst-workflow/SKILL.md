@@ -5,6 +5,8 @@ description: Execute a development task sequentially using Harnester's discovery
 
 # Workflow
 
+Read shared `../../AGENTS.md` relative to this skill's physical directory for root and artifact conventions.
+
 Execute a development task using Harnester skills sequentially.
 
 ## Preflight
@@ -29,7 +31,7 @@ Invoke `hst-init` if setup is incomplete. Stop if prerequisites remain unmet.
 - Read each skill before execution.
 - Pass relevant artifacts and findings between steps.
 - Complete each stage before proceeding.
-- Read `settings.yaml` from the Harnester root directory.
+- Load shared `settings.yaml` and apply project overrides per the shared instructions.
 - Respect `max_plan_revisions` and `max_review_revisions`.
 - Default to 3 revisions per loop if not configured.
 - Stop and report unresolved findings when a limit is reached.
@@ -42,7 +44,7 @@ Invoke `hst-init` if setup is incomplete. Stop if prerequisites remain unmet.
 Read `schemas/task-state.json` from the Harnester root.
 Use it as the source of truth for state structure and semantics.
 
-Store each task's state in `tasks/<task-id>/task-state.json`.
+Store state and artifacts in the current project's `.harnester/tasks/<task-id>/`. Pass that directory to each step and use it for recovery and cleanup.
 
 ### Initialization
 

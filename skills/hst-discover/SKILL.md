@@ -1,9 +1,11 @@
 ---
 name: hst-discover
-description: Inspect a project and generate or update its language-agnostic project.yaml profile for agents and orchestrators.
+description: Inspect a project and generate or update its language-agnostic .harnester/project.json profile for agents and orchestrators.
 ---
 
 # Discover
+
+Read shared `../../AGENTS.md` relative to this skill's physical directory for root and artifact conventions.
 
 ## When to use
 
@@ -14,7 +16,7 @@ profile.
 ## Preconditions
 
 Identify the project root and read applicable project instructions. Inspect an
-existing `project.yaml` and working-tree changes before editing. If the root or
+existing `.harnester/project.json` and working-tree changes before editing. If the root or
 an existing profile's ownership is ambiguous, ask before writing.
 
 ## Workflow
@@ -28,12 +30,13 @@ an existing profile's ownership is ambiguous, ask before writing.
    only when supported by evidence; distinguish a declared constraint from an
    installed version. Capture available testing frameworks, commands,
    configuration, and environment requirements only when supported by evidence.
-3. Generate or update `project.yaml` at the project root using the schema below.
+3. Ensure the project-local .harnester/ directory exists and is not a symlink.
+   Generate or update `.harnester/project.json` under the project root using the schema below.
    Preserve supported existing facts and unrelated extensions; update stale facts
    when evidence is clear. Do not silently overwrite conflicting user changes.
    Omit unknown fields rather than guessing. Report conflicts, uncertainty, and
    evidence that could not be verified.
-4. Validate YAML syntax, field types, paths, and commands against the evidence.
+4. Validate JSON syntax, field types, paths, and commands against the evidence.
    Review the resulting diff. Commands are discovered, not automatically run;
    execute a check only when safe and authorized, and report whether it ran.
 
@@ -41,37 +44,45 @@ an existing profile's ownership is ambiguous, ask before writing.
 
 The profile is factual project data for agents and orchestrators. Use relative
 paths from the project root and command strings executable from that root.
-Keep the schema language-agnostic. Use `version: 1` and omit sections or keys
+Keep the schema language-agnostic. Use integer `"version": 1` and omit sections or keys
 without evidence. Lists may contain multiple values; use a string for each
 command, path, name, or version. Do not put secret values in the profile.
 
-```yaml
-version: 1
-stack:
-  languages: []       # names and supported versions when known
-  frameworks: []
-dependencies:
-  package_manager: ""
-  manifests: []       # manifest and lockfile paths
-services: []          # required or configured services
-structure:
-  source: ""
-  tests: ""
-  migrations: ""
-commands:
-  install: ""
-  run: ""
-  test: ""
-  lint: ""
-  format: ""
-  migrate: ""
-testing:
-  framework: ""
-  config: ""
-  requires: []        # services required by tests
-environment:
-  template: ""
-  infrastructure: ""
+```json
+{
+  "version": 1,
+  "stack": {
+    "languages": [],
+    "frameworks": []
+  },
+  "dependencies": {
+    "package_manager": "",
+    "manifests": []
+  },
+  "services": [],
+  "structure": {
+    "source": "",
+    "tests": "",
+    "migrations": ""
+  },
+  "commands": {
+    "install": "",
+    "run": "",
+    "test": "",
+    "lint": "",
+    "format": "",
+    "migrate": ""
+  },
+  "testing": {
+    "framework": "",
+    "config": "",
+    "requires": []
+  },
+  "environment": {
+    "template": "",
+    "infrastructure": ""
+  }
+}
 ```
 
 The example shows field types, not default values. Use a path pattern only

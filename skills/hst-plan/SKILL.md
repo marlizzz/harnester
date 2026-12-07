@@ -5,6 +5,8 @@ description: Create an actionable implementation plan for a development task.
 
 # Plan
 
+Read shared `../../AGENTS.md` relative to this skill's physical directory for root and artifact conventions.
+
 ## When to use
 
 Create an actionable implementation plan for a development task.
