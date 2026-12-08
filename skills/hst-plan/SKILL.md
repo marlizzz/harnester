@@ -40,6 +40,17 @@ Establish the task outcome, scope, acceptance criteria, and constraints. Resolve
 
 Resolve minor uncertainties independently. Clarify ambiguities and tradeoffs that materially affect the outcome, architecture, or scope.
 
+## Plan Structure and Granularity
+
+- Start with a concise, readable summary.
+- Separate architectural decisions, implementation design, execution steps, testing, and risks.
+- Enumerate affected files with CREATE, MODIFY, MOVE, or DELETE actions and describe their intended changes.
+- Identify existing and proposed classes, functions, methods, helpers, and interfaces affected by the implementation. Describe their responsibilities, interactions, and significant contracts.
+- Identify functionality to reuse rather than duplicate.
+- Explicitly highlight scope changes and decisions requiring user approval.
+- Use headings, tables, and short paragraphs. Avoid dense blocks of prose.
+- Keep technical detail proportional to task complexity. Avoid prescribing trivial implementation details.
+
 ## Definition of done
 
 - All acceptance criteria are addressed.
@@ -47,6 +58,7 @@ Resolve minor uncertainties independently. Clarify ambiguities and tradeoffs tha
 - Dependencies, risks, and verification are identified.
 - Material assumptions are documented.
 - The plan is saved.
+- A self-contained implementation design is presented in the conversation.
 
 ## Output
 
@@ -57,7 +69,17 @@ The plan must include:
 - Implementation steps.
 - Risks and assumptions, where applicable.
 
-Report the plan file path and any unresolved blockers.
+## Output Delivery
+
+Save the complete plan to the task artifact and present a readable implementation design in the conversation, including:
+
+- Proposed architecture and key design decisions.
+- Affected files and their intended changes.
+- New and modified components, classes, functions, and interfaces.
+- Significant risks, assumptions, and trade-offs.
+- Testing and verification strategy.
+
+The conversational output must be self-contained and sufficient for the user to assess the proposed design without opening files. A file path, completion notification, or generic summary does not satisfy this requirement. Report any unresolved blockers.
 
 ## Implementation Design
 

@@ -46,6 +46,8 @@ Invoke `hst-init` if setup is incomplete. Stop if prerequisites remain unmet.
 
 ## Design Approval
 
+Do not proceed to implementation or request design approval until the proposed design has been presented in the conversation.
+
 After the plan passes critique, check the boolean `workflow.require_design_approval` from the merged settings. The shared setting is the default and the project override takes precedence. Reject invalid non-boolean values.
 
 If enabled:
