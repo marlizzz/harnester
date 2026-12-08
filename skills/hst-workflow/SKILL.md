@@ -21,12 +21,13 @@ Invoke `hst-init` if setup is incomplete. Stop if prerequisites remain unmet.
 1. **`hst-discover`.** Use the project profile ensured by preflight.
 2. **`hst-plan`.** Produce and save an implementation plan.
 3. **`hst-critique`.** Assess the plan. Return actionable findings to `hst-plan` for revision. Repeat until approved.
-4. **`hst-dev`.** Read the approved plan, implement and verify.
-5. **`hst-review`.** Assess the implementation.
-6. **`hst-resolve`.** Evaluate review findings. Return accepted findings to `hst-dev` for implementation. Repeat review until no actionable findings remain.
-7. **Final verification.** Run the relevant checks and inspect the final changes after review and resolution.
-8. **Commit check.** Ensure all task-related implementation changes are committed before cleanup.
-9. **`hst-cleanup`.** After successful execution, release eligible task-owned resources, report cleanup results, and remove the task directory.
+4. **Design approval.** Apply the approval gate below after critique passes.
+5. **`hst-dev`.** Read the approved plan, implement and verify.
+6. **`hst-review`.** Assess the implementation.
+7. **`hst-resolve`.** Evaluate review findings. Return accepted findings to `hst-dev` for implementation. Repeat review until no actionable findings remain.
+8. **Final verification.** Run the relevant checks and inspect the final changes after review and resolution.
+9. **Commit check.** Ensure all task-related implementation changes are committed before cleanup.
+10. **`hst-cleanup`.** After successful execution, release eligible task-owned resources, report cleanup results, and remove the task directory.
 
 ## Rules
 
@@ -42,6 +43,41 @@ Invoke `hst-init` if setup is incomplete. Stop if prerequisites remain unmet.
 - Require relevant verification after implementation and every implementation revision.
 - On explicit task cancellation, invoke `hst-cleanup` and preserve the cancelled status. Preserve resources needed to resume interrupted or blocked tasks. Cleanup can be retried independently.
 - Report final results.
+
+## Design Approval
+
+After the plan passes critique, check the boolean `workflow.require_design_approval` from the merged settings. The shared setting is the default and the project override takes precedence. Reject invalid non-boolean values.
+
+If enabled:
+- Present the complete final implementation plan and request explicit user approval before implementation.
+- Atomically persist `status: awaiting_approval` with `current_step: critique` and the completed critique recorded before asking; retain the plan and critique artifacts and task resources while waiting. Stop until a response arrives.
+- On explicit approval of the current plan, atomically persist `status: in_progress` and `current_step: dev`, then proceed to development. Do not treat silence or elapsed time as approval.
+- If changes are requested, persist `status: in_progress`, revise the plan and critique it again within the revision limit, then present the revised plan and request approval again. Never carry approval over to a changed plan.
+- On resume with `awaiting_approval`, reconcile saved state and wait for or process the user's response; never start implementation without explicit approval.
+
+If disabled, continue after a successful critique without an approval pause.
+
+## Output Visibility
+
+Present skill outputs in the conversation as each stage completes, independently of `require_design_approval`:
+
+- Plan: the complete implementation plan.
+- Critique: verdict, findings count by severity, individual findings, recommendations, and assessment limitations.
+- Dev: implementation summary and verification results.
+- Review: verdict, findings count by severity, individual findings, code references, and verification limitations.
+- Resolve: accepted and rejected findings with justification.
+- Cleanup: released resources and removed artifacts.
+
+Present findings before addressing them. Do not replace individual findings with a final summary. Report results from every revision iteration; file references alone are not sufficient.
+
+## Finalization
+
+- Complete all required implementation and review iterations.
+- Run final verification.
+- Commit all verified task-related changes following project rules.
+- Report commit hashes and messages.
+- Execute cleanup.
+- Report the final task outcome.
 
 ## State Management
 
@@ -68,7 +104,7 @@ Store state and artifacts in the current project's `.harnester/tasks/<task-id>/`
 - Record blockers and failures, including failed or unexecuted required verification, in `workflow.blockers`.
 - Update `updated_at` on every write.
 - Write state atomically as described in the shared instructions.
-- Preserve state on interruption or failure.
+- Preserve state on interruption, failure, or while awaiting approval.
 
 ### Completion
 

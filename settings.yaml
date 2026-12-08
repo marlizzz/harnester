@@ -1,3 +1,4 @@
 workflow:
   max_plan_revisions: 3
   max_review_revisions: 3
+  require_design_approval: true

@@ -34,10 +34,11 @@
       "minLength": 1
     },
     "status": {
-      "description": "Task lifecycle status. Pending: not started. In progress: execution started but not finished. Blocked: requires external action or clarification. Failed: execution terminated unsuccessfully. Completed: execution, verification, and cleanup succeeded. Cancelled: explicitly abandoned.",
+      "description": "Task lifecycle status. Pending: not started. In progress: execution started but not finished. Awaiting approval: an approved plan is presented and explicit user design approval is pending before implementation. Blocked: requires external action or clarification. Failed: execution terminated unsuccessfully. Completed: execution, verification, and cleanup succeeded. Cancelled: explicitly abandoned.",
       "enum": [
         "pending",
         "in_progress",
+        "awaiting_approval",
         "blocked",
         "failed",
         "completed",

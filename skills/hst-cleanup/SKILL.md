@@ -48,8 +48,8 @@ fails, stop further releases and report the resource and failure for retry.
 ## Task Directory Cleanup
 
 - Remove the task directory, including its state and artifacts, after successful implementation, verification, commits, and resource cleanup.
-- Preserve task state and artifacts for interrupted, blocked, or failed tasks to support recovery.
+- Preserve task state and artifacts for interrupted, blocked, failed, or approval-pending tasks to support recovery.
 - Preserve the task directory if cleanup fails.
 - Never delete artifacts or resources belonging to other tasks.
-- Report cleanup results before removing the task directory.
+- Present final findings, verification results, and cleanup results before removing the task directory.
 - Verify the task directory belongs to the current task and contains no unrelated or uncommitted user work before removal. If safe removal is uncertain or fails, stop and report the remaining directory and retry action.
