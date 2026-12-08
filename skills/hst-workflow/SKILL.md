@@ -51,8 +51,9 @@ Do not proceed to implementation or request design approval until the proposed d
 After the plan passes critique, check the boolean `workflow.require_design_approval` from the merged settings. The shared setting is the default and the project override takes precedence. Reject invalid non-boolean values.
 
 If enabled:
-- Present the complete final implementation plan and request explicit user approval before implementation.
-- Atomically persist `status: awaiting_approval` with `current_step: critique` and the completed critique recorded before asking; retain the plan and critique artifacts and task resources while waiting. Stop until a response arrives.
+- Atomically persist `status: awaiting_approval` with `current_step: critique` and the completed critique recorded before asking; retain the plan and critique artifacts and task resources while waiting.
+- End the current turn with a self-contained response presenting the final implementation plan and requesting explicit approval. Include the architecture and implementation design, affected files and components, key technical decisions, risks and assumptions, testing strategy, and critique findings and verdict.
+- Never request approval without the design summary in the same response, even if it appeared earlier in the conversation. File references, a completion notification, or a generic summary are insufficient. Stop until a response arrives.
 - On explicit approval of the current plan, atomically persist `status: in_progress` and `current_step: dev`, then proceed to development. Do not treat silence or elapsed time as approval.
 - If changes are requested, persist `status: in_progress`, revise the plan and critique it again within the revision limit, then present the revised plan and request approval again. Never carry approval over to a changed plan.
 - On resume with `awaiting_approval`, reconcile saved state and wait for or process the user's response; never start implementation without explicit approval.
