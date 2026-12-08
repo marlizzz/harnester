@@ -24,7 +24,8 @@ Invoke `hst-init` if setup is incomplete. Stop if prerequisites remain unmet.
 4. **`hst-dev`.** Read the approved plan, implement and verify.
 5. **`hst-review`.** Assess the implementation.
 6. **`hst-resolve`.** Evaluate review findings. Return accepted findings to `hst-dev` for implementation. Repeat review until no actionable findings remain.
-7. **`hst-cleanup`.** After successful execution, use `hst-cleanup` to release eligible task-owned resources.
+7. **Commit check.** Ensure all task-related implementation changes are committed before finalizing the task.
+8. **`hst-cleanup`.** After successful execution, use `hst-cleanup` to release eligible task-owned resources.
 
 ## Rules
 

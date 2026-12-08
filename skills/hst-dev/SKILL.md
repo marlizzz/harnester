@@ -31,6 +31,17 @@ Establish the outcome, scope, acceptance criteria, and constraints. Infer missin
 - Preserve existing changes made by others.
 - Follow Clean Code, KISS, DRY, and YAGNI principles. Favor readability, maintainability, and simplicity. Apply design patterns only when they solve a concrete problem. Avoid premature abstractions and overengineering.
 
+## Commit Management
+
+- Discover and follow project-specific Git conventions, commit guidelines, and relevant commit history.
+- Create focused, logically grouped commits with clear messages.
+- Commit verified implementation changes before completing the task.
+- Stage only changes belonging to the current task.
+- Never commit unrelated user changes, secrets, or temporary artifacts.
+- Do not bypass Git hooks.
+- Do not amend existing commits or rewrite history without authorization.
+- Do not push unless explicitly requested.
+
 ## Testing
 
 - Add or update tests where appropriate for changed observable behavior and contracts, covering relevant positive, negative, boundary, and regression cases. Prefer deterministic, isolated, readable, maintainable tests.
