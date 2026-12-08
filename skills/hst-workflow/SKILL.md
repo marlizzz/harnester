@@ -24,8 +24,9 @@ Invoke `hst-init` if setup is incomplete. Stop if prerequisites remain unmet.
 4. **`hst-dev`.** Read the approved plan, implement and verify.
 5. **`hst-review`.** Assess the implementation.
 6. **`hst-resolve`.** Evaluate review findings. Return accepted findings to `hst-dev` for implementation. Repeat review until no actionable findings remain.
-7. **Commit check.** Ensure all task-related implementation changes are committed before finalizing the task.
-8. **`hst-cleanup`.** After successful execution, use `hst-cleanup` to release eligible task-owned resources.
+7. **Final verification.** Run the relevant checks and inspect the final changes after review and resolution.
+8. **Commit check.** Ensure all task-related implementation changes are committed before cleanup.
+9. **`hst-cleanup`.** After successful execution, release eligible task-owned resources, report cleanup results, and remove the task directory.
 
 ## Rules
 
@@ -71,6 +72,5 @@ Store state and artifacts in the current project's `.harnester/tasks/<task-id>/`
 
 ### Completion
 
-- Record cleanup results.
-- Mark the task completed only after all required verification passes and cleanup succeeds; failed or unexecuted required checks prevent completion.
-- Preserve the final task state.
+- Mark the task completed only after all required verification passes, task changes are committed, and resource cleanup succeeds; failed or unexecuted required checks prevent completion.
+- Record and report cleanup results before removing the successful task directory as directed by `hst-cleanup`. Preserve it if cleanup fails.

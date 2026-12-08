@@ -53,4 +53,4 @@ Run proportionate checks, inspect the final diff, and report results, limitation
 
 ## Artifacts
 
-Read existing artifacts before updating. Keep them concise, accurate, and evidence-based. Use designated paths only. Preserve user changes and unrelated content throughout. Exclude secrets. Report modified artifact paths and unresolved or unverified information.
+Read existing artifacts before updating. Keep them concise, accurate, and evidence-based. Use designated paths only. Preserve user changes and unrelated content throughout. Exclude secrets. Report modified artifact paths and unresolved or unverified information. After successful implementation, verification, commits, and resource cleanup, remove the current task directory as instructed by `hst-cleanup`; retain it for recovery otherwise.
