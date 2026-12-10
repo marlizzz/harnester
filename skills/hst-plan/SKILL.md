@@ -40,6 +40,14 @@ Establish the task outcome, scope, acceptance criteria, and constraints. Resolve
 
 Resolve minor uncertainties independently. Clarify ambiguities and tradeoffs that materially affect the outcome, architecture, or scope.
 
+## Architectural Decisions
+
+- Distinguish user requirements from proposed design decisions.
+- Explicitly highlight deviations from the requested design.
+- Justify new architectural components, modules, dependencies, and abstractions. Explain their purpose, alternatives, and trade-offs.
+- Request approval for material changes to the requested architecture or scope.
+- Do not silently introduce additional requirements.
+
 ## Plan Structure and Granularity
 
 - Start with a concise, readable summary.
