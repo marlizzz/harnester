@@ -32,6 +32,8 @@ Validate the plan against the task requirements and actual codebase. Assess:
 - Completeness of affected files, components, and interfaces.
 - Architectural consistency and reuse of existing functionality.
 - Unnecessary complexity, abstractions, and scope expansion.
+- Unjustified architectural additions, scope deviations, and decisions requiring user approval.
+- Whether the plan is sufficiently structured, readable, and specific for human review and implementation.
 - Dependencies, integration points, and implementation sequencing.
 - Regression, reliability, compatibility, security, and performance risks.
 - Test strategy and verification sufficiency.
