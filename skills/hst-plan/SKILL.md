@@ -59,6 +59,21 @@ Resolve minor uncertainties independently. Clarify ambiguities and tradeoffs tha
 - Use headings, tables, and short paragraphs. Avoid dense blocks of prose.
 - Keep technical detail proportional to task complexity. Avoid prescribing trivial implementation details.
 
+## Presentation and Readability
+
+Structure the plan for efficient human review:
+
+- Use headings to separate logical sections.
+- Use short paragraphs for explanations and reasoning.
+- Use bullet lists for requirements, decisions, risks, and component responsibilities.
+- Use numbered lists for implementation sequences.
+- Use tables for affected files, component changes, and comparisons where appropriate.
+- Use code blocks for proposed interfaces, signatures, directory structures, and non-trivial implementation examples.
+- Highlight significant decisions and scope deviations.
+- Avoid dense paragraphs, excessive nesting, and repetition.
+
+Apply these formatting rules to both the saved plan and its presentation in the conversation.
+
 ## Definition of done
 
 - All acceptance criteria are addressed.
