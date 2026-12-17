@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harnester backlog execution state",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "backlog_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "definition_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tickets": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/ticket"
+      }
+    }
+  },
+  "required": [
+    "version",
+    "backlog_id",
+    "definition_digest",
+    "revision",
+    "tickets"
+  ],
+  "$defs": {
+    "ticket": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "in_progress",
+            "awaiting_approval",
+            "blocked",
+            "failed",
+            "completed",
+            "cancelled"
+          ]
+        },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attempt"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "attempts"
+      ]
+    },
+    "attempt": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "in_progress",
+            "awaiting_approval",
+            "blocked",
+            "failed",
+            "completed",
+            "cancelled"
+          ]
+        },
+        "execution_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "enum": [
+            "claimed",
+            "running",
+            "verified",
+            "released",
+            "finished"
+          ]
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ended_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "commits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+          }
+        },
+        "verification": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "execution_id",
+        "owner",
+        "phase",
+        "started_at",
+        "ended_at",
+        "reason",
+        "commits",
+        "verification"
+      ]
+    }
+  }
+}

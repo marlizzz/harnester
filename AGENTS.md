@@ -12,6 +12,8 @@ Load shared settings, then overlay keys from optional project `.harnester/settin
 
 Use only `.harnester/tasks/<task-id>/` in the current project for workflow state and artifacts. Validate task IDs against the shared schema. Reject symlinked runtime directories and task paths that escape the current task directory. Standalone skills retain their designated artifact paths unless running within a Harnester task.
 
+The local ticket adapter owns durable approved definitions, tickets and execution state in `.harnester/backlogs/<backlog-id>/`. Workflow cleanup only releases disposable task resources.
+
 ## Task state
 
 Use the shared schema as the reference for task-state fields and status values. Parse saved state as JSON and check the fields an operation relies on. If the file is unreadable or a required value is missing or invalid, stop the affected operation, report the file and problem, and preserve the saved state. Write updates atomically and preserve the existing file if writing fails.
@@ -28,7 +30,8 @@ Discover available runtime and installed Harnester skills. For local skills, rea
 
 Roles:
 
-- `hst-workflow`: run the full development workflow.
+- `hst-decompose`: review requirements and publish approved backlogs through the configured ticket adapter.
+- `hst-workflow`: run the full development workflow for a standalone task or sequentially consume approved tickets.
 - `hst-init`: prepare a target project for Harnester workflows.
 - `hst-discover`: inspect project and maintain profile.
 - `hst-plan`: produce implementation plan.

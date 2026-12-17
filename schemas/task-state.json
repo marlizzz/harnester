@@ -28,6 +28,17 @@
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
     },
+    "backlog": {
+      "description": "Optional durable ticket binding for this workflow execution.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "backlog_id", "ticket_id"],
+      "properties": {
+        "provider": {"type": "string", "minLength": 1},
+        "backlog_id": {"$ref": "#/properties/task_id"},
+        "ticket_id": {"$ref": "#/properties/task_id"}
+      }
+    },
     "description": {
       "description": "Original task objective and relevant user requirements. Preserve sufficient context to resume the task in another session.",
       "type": "string",

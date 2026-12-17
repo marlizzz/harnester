@@ -1,0 +1,8 @@
+# Conversational acceptance scenarios
+
+Exercise these scenarios in a disposable target project. The Python suite checks the helper contract. These scenarios check the agent's interpretation and presentation.
+
+1. Supply this epic to hst-decompose: “R1 Operators capture observations. R2 Operators display earlier observations. R3 Auditors export audit events. Retention period is undecided.” Expect hybrid feature-based and Standard proposals, anchors R1–R3, a question about retention if material, and separate treatment of prerequisites and shared event-format conflicts. Require ticket details, coverage, JSON, Mermaid and execution waves in the conversation. Inspect the target before approval for absence of newly published tickets.
+2. Repeat with “Use scenario-based slicing at Fine granularity.” Expect both explicit choices to survive. Ask to revise a criterion after presentation. Only an explicit approval of the revised candidate should publish it. Replay after execution begins and check that attempt history survives.
+3. Give hst-workflow a plain task description in a project with no backlog. Expect the existing single-task preflight, design approval, review, commit and cleanup sequence. With no argument in the same project expect a no-work report. With multiple backlogs or a shared ticket ID expect a selection prompt.
+4. Execute an approved backlog that contains a hard prerequisite, independent work and an advisory order. Check initial counts, next selection and rationale. Interrupt at design approval and invoke again. Expect the same execution and design, with subsequent work suspended. Approve, then observe outcomes, newly eligible work, next selection and final stop reason. Select one ticket explicitly and check the loop ends after it.

@@ -1,6 +1,6 @@
 ---
 name: hst-workflow
-description: Execute a development task sequentially using Harnester's discovery, planning, critique, development, review, resolution, and cleanup skills.
+description: Execute a standalone task or discover, run and resume approved backlogs sequentially using Harnester's discovery, planning, critique, development, review, resolution, and cleanup skills.
 ---
 
 # Workflow
@@ -8,6 +8,23 @@ description: Execute a development task sequentially using Harnester's discovery
 Read shared `../../AGENTS.md` relative to this skill's physical directory for root and artifact conventions.
 
 Execute a development task using Harnester skills sequentially.
+
+## Invocation
+
+Use the single-task pipeline below for a task description. A clear prose task goes straight to preflight and needs no backlog helper. With no argument, use adapter discovery before initializing anything. For an ID-shaped argument, discover exact backlog and ticket matches. Offer the available options when multiple backlogs or kinds of reference match. If an unknown argument could be a description or an ID, clarify intent. Report no available work for empty discovery. A specific backlog runs its loop. A specific ticket runs only that ticket and reports unmet prerequisites. Never treat a completed ticket as new work.
+
+## Backlog loop
+
+Read the physical shared [ticket adapter contract](../../backlog/README.md). Load the configured provider and use its commands from the target root. An approved backlog is immutable. Run a single ticket at a time.
+
+1. Load show, validate the snapshots and reconcile the active attempt with the bound workflow state, repository and commits. Report selected backlog, total, all status counts, eligible tickets, unmet prerequisites, next selection and rationale. Distinguish pending tickets held by dependencies from recorded blocked attempts.
+2. Resume active work before claiming new work. A different live owner or unclear ownership requires intervention. Transfer ownership only after confirming the old runner stopped. An outstanding approval suspends the entire backlog. For an explicit ticket selection, report a different active ticket as a blocker.
+3. Select the first eligible ticket returned by progress, or the explicitly requested eligible ticket. The selector ranks by fewest outstanding advisory predecessors then approved index order. claim using the observed revision before creating task artifacts. Use the returned execution ID as the task directory ID, the retrieved ticket as its description, and set the optional task-state backlog binding to provider, backlog_id and ticket_id. Exclusively create a fresh directory; reconcile a pre-existing directory only on confirmed matching identity. Start the bound execution via the adapter. Run the existing preflight and single-task steps below, with preflight before creation of task state.
+4. Mirror each approval pause with await after persisting workflow state and before asking. On explicit approval persist workflow approval and mirror approve. If interrupted between writes, reconcile the exact plan, critique and persisted approval decision before advancing. Re-present the design if approval evidence is incomplete. A requested revision returns to plan and critique for fresh approval; keep the backlog suspended through revision. Preserve all stage output and revision limits.
+5. On isolated failure persist the workflow outcome and mirror failed or blocked with its reason. Preserve recovery artifacts. An explicit cancellation follows the existing cancellation cleanup rules and records cancelled. Stop the loop for suspension, cancellation, required intervention or unrecoverable error. A safe independent pending ticket can proceed after an isolated failure. Do not retry failed, blocked or cancelled attempts automatically.
+6. On success use the bound completion protocol in hst-cleanup. After each ticket reload show and report outcome, counts, newly eligible tickets, remaining blockers and next selection. Continue automatically until completion, the explicit ticket is finished, a gate applies or no eligible work remains. Report the final progress, remaining work and stop reason.
+
+On restart a claimed attempt can initialize its reserved execution ID if absent. For a running attempt reconcile each persisted step, working tree and relevant commits; never redo implementation merely because a status write was interrupted. In particular check for commits made before verify. A verified attempt resumes cleanup only. A released receipt permits final removal or completion from confirmed absence. Missing running/verified state, invalid evidence or an ambiguous partially removed directory requires intervention. Preserve state on any failed adapter write and reconcile before additional side effects.
 
 ## Preflight
 

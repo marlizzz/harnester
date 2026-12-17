@@ -45,6 +45,15 @@ fails, stop further releases and report the resource and failure for retry.
 - Do not mark inaccessible or ambiguous resources as absent.
 
 
+## Backlog-bound completion
+
+Inspect the optional workflow-state backlog binding before releasing resources or deleting the task directory. For a bound execution load its original provider using the shared [adapter contract](../../backlog/README.md), verify the backlog, ticket, current execution ID and runner ownership. Durable backlog files are never disposable task resources. This protocol applies to independent cleanup calls too.
+
+- For successful implementation, the runner persists the verify event with final verification and reachable commit evidence before cleanup starts. Confirm the verified checkpoint. Reconcile interruptions against Git and per-resource records, resuming only unfinished releases.
+- After all releases succeed, persist cleanup success in task state, report results, and check directory ownership and contents. Persist receipt for that exact execution before removing the directory. A failed receipt write retains the directory.
+- Remove only the confirmed disposable directory, then persist complete. On restart after a receipt, check actual presence and ownership. Finish pending removal if safe or finalize from confirmed absence. An absent directory alone never proves success. Keep the durable checkpoint and report any uncertainty for recovery.
+- Cancellation uses its own outcome and preserves cancelled status. An interrupted or unsuccessful cleanup retains recovery evidence. Never convert cancellation or failed cleanup to successful ticket completion.
+
 ## Task Directory Cleanup
 
 - Remove the task directory, including its state and artifacts, after successful implementation, verification, commits, and resource cleanup.
