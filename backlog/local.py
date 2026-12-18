@@ -82,7 +82,9 @@ class Local:
             for ticket in value["tickets"]:
                 name = ticket["id"] + ".md"
                 names.add(name)
-                require(read(tickets / name) == markdown(ticket).encode(), f"Ticket mismatch: {name}")
+                stored = read(tickets / name)
+                if stored != markdown(ticket).encode():
+                    require(stored == markdown(ticket, legacy_labels=True).encode(), f"Ticket mismatch: {name}")
             require({p.name for p in tickets.iterdir()} == names, "Unexpected ticket files")
             require({p.name for p in folder.iterdir()} == {"backlog.json", "graph.json", "tickets", "state.json"},
                     "Unexpected backlog contents")

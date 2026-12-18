@@ -4,7 +4,7 @@ Both skills call the physical shared installation's `python3 -B <shared-root>/ba
 
 | Command | Input and result |
 |---|---|
-| validate | Candidate JSON on stdin. Returns the canonical digest and derived graph. Read-only. |
+| validate | Candidate JSON on stdin. Returns the canonical digest, derived graph and complete review text in tickets_markdown. Read-only. |
 | publish --approved DIGEST | Identical candidate on stdin after explicit approval. Returns created or reused and stable ticket references. Conflicts preserve existing contents. |
 | discover [ID] | Returns unfinished backlogs, or all exact backlog and ticket matches for ID, including completed ones. Empty and ambiguous results are valid. |
 | show BACKLOG | Returns immutable definition, graph, versioned state and derived progress. |

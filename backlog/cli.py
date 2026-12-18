@@ -9,7 +9,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from backlog import execution
 from backlog.local import Local, directory, document
-from backlog.model import digest, graph, require
+from backlog.model import digest, graph, markdown, require
 
 PROVIDERS = {"local": Local}
 
@@ -53,7 +53,7 @@ def run(args, data):
         dag = graph(data)
         fingerprint = digest(data)
         if args.command == "validate":
-            return dict(digest=fingerprint, graph=dag)
+            return dict(digest=fingerprint, graph=dag, tickets_markdown="\n".join(markdown(t) for t in data["tickets"]))
         require(args.approved == fingerprint, "Approval digest differs from the submitted backlog")
         return PROVIDERS[args.adapter](project).publish(data)
     store = PROVIDERS[args.adapter](project)

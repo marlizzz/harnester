@@ -54,6 +54,32 @@ class BacklogTests(unittest.TestCase):
         self.cli("discover", provider="missing", success=False)
         self.assertFalse(self.store.home.exists())
 
+    def test_review_includes_each_complete_published_ticket(self):
+        d = self.definition
+        criteria = ["Observations appear in capture order.", "Each observation shows its timestamp."]
+        d["tickets"][0]["acceptance"] = criteria
+        review = self.cli("validate", data=d)["tickets_markdown"]
+        paths = self.store.publish(d)["tickets"]
+        rendered = [Path(paths[t["id"]]).read_text() for t in d["tickets"]]
+        self.assertEqual(review, "\n".join(rendered))
+        for ticket, section in zip(d["tickets"], rendered):
+            self.assertTrue(section.startswith(f"# {ticket['id']} — {ticket['title']}\n"))
+            for label in ("Objective", "Scope", "Requirements", "Acceptance Criteria", "Constraints",
+                          "Dependencies", "Source Anchors", "Exclusions"):
+                self.assertIn(f"\n## {label}\n", section)
+        self.assertIn("## Acceptance Criteria\n\n- " + "\n- ".join(criteria) + "\n", rendered[0])
+
+        # An approved ticket from the previous renderer remains readable and immutable on replay.
+        path = Path(paths["display"])
+        legacy = rendered[0].replace("## Acceptance Criteria\n", "## Acceptance\n").replace(
+            "## Source Anchors\n", "## Sources\n")
+        path.write_text(legacy)
+        self.assertEqual(self.store.publish(d)["outcome"], "reused")
+        self.assertEqual(path.read_text(), legacy)
+        path.write_text(legacy.replace(criteria[0], "Changed criterion"))
+        with self.assertRaisesRegex(ValueError, "Ticket mismatch"):
+            self.store.definition(d["id"])
+
     def test_invalid_graph_and_ticket(self):
         for field, value in (("dependencies", ["unknown"]), ("dependencies", ["display"]),
                              ("id", "../escape"), ("sources", []), ("id", "capture")):

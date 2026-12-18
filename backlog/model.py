@@ -78,11 +78,12 @@ def graph(definition):
                 waves=waves, **relations)
 
 
-def markdown(ticket):
+def markdown(ticket, *, legacy_labels=False):
+    labels = {} if legacy_labels else {"acceptance": "Acceptance Criteria", "sources": "Source Anchors"}
     lines = [f"# {ticket['id']} — {ticket['title']}"]
     for field in ("group", "objective", "context", "scope", "requirements", "acceptance",
                   "constraints", "dependencies", "sources", "exclusions"):
-        lines.extend(["", "## " + field.capitalize(), ""])
+        lines.extend(["", "## " + labels.get(field, field.capitalize()), ""])
         value = ticket[field]
         if isinstance(value, str):
             lines.append(value)
