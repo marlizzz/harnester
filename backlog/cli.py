@@ -1,4 +1,4 @@
-"""Run from the target project. Provider selection uses the skill's merged settings."""
+"""Run from the target project with effective Harnester settings."""
 import argparse
 import json
 from pathlib import Path
@@ -9,7 +9,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from backlog import execution
 from backlog.local import Local, directory, document
-from backlog.model import digest, graph, markdown, require
+from backlog.model import digest, graph, markdown, overview, require, words
 
 PROVIDERS = {"local": Local}
 
@@ -46,22 +46,36 @@ def checkpoint(project, provider, key, ticket, record, event, data):
                 and all(r["status"] == "released" for r in state["resources"]), "Resource cleanup incomplete")
 
 
+def provider_name(override, settings):
+    if override is not None:
+        name = override
+    else:
+        require(isinstance(settings, dict), "Expected merged Harnester settings as a JSON object")
+        tickets = settings.get("tickets", {})
+        require(isinstance(tickets, dict), "Expected a mapping for tickets in Harnester settings")
+        name = tickets.get("adapter", "local")
+    require(words(name), "Set tickets.adapter to a nonempty adapter name in Harnester settings")
+    require(name in PROVIDERS, f"Unknown ticket adapter {name!r}. Configure tickets.adapter with an installed "
+                               f"adapter ({', '.join(sorted(PROVIDERS))}).")
+    return name
+
+
 def run(args, data):
     project = Path.cwd()
-    require(args.adapter in PROVIDERS, f"Unknown ticket adapter: {args.adapter}")
+    provider = provider_name(args.adapter, args.settings)
     if args.command in ("validate", "publish"):
         dag = graph(data)
         fingerprint = digest(data)
         if args.command == "validate":
-            return dict(digest=fingerprint, graph=dag, tickets_markdown="\n".join(markdown(t) for t in data["tickets"]))
+            return dict(digest=fingerprint, graph=dag, backlog_markdown=overview(data, dag),
+                        tickets_markdown="\n".join(markdown(t) for t in data["tickets"]))
         require(args.approved == fingerprint, "Approval digest differs from the submitted backlog")
-        return PROVIDERS[args.adapter](project).publish(data)
-    store = PROVIDERS[args.adapter](project)
+        return PROVIDERS[provider](project).publish(data)
+    store = PROVIDERS[provider](project)
     if args.command == "discover":
         matches = []
-        for definition in store.discover():
+        for definition, _, state in store.discover():
             key = definition["id"]
-            state = store.state(definition)
             if args.backlog is None or args.backlog == key:
                 if args.backlog or any(r["status"] != "completed" for r in state["tickets"].values()):
                     matches.append(dict(backlog=key, title=definition["title"], ticket=None))
@@ -69,19 +83,28 @@ def run(args, data):
                 matches.append(dict(backlog=key, ticket=args.backlog))
         return matches
     require(args.backlog, "Supply a backlog ID")
-    definition = store.definition(args.backlog)
-    state = store.state(definition)
+    definition, dag, state = store.snapshot(args.backlog)
     if args.command == "show":
-        return dict(definition=definition, graph=graph(definition), state=state,
-                    progress=execution.progress(definition, state))
+        progress = execution.progress(definition, state)
+        statuses = {key: record["status"] for key, record in state["tickets"].items()}
+        return dict(definition=definition, graph=dag, state=state, progress=progress,
+                    backlog_markdown=overview(definition, dag, dict(progress, statuses=statuses)))
     require(args.ticket in state["tickets"], "Unknown ticket")
     if args.command == "ticket":
         return store.ticket(definition, args.ticket)
+    if args.command == "context":
+        key = args.ticket
+        info = execution.progress(definition, state)
+        return dict(provider=provider, backlog=args.backlog, ticket=key, revision=state["revision"],
+                    definition_digest=state["definition_digest"], ticket_markdown=store.ticket(definition, key),
+                    shared=definition.get("shared", {}), graph=dag,
+                    unmet=info["unmet"][key], eligible=key in info["eligible"],
+                    state=state["tickets"][key])
 
     def change(definition, state):
         record = state["tickets"][args.ticket]
         attempt = execution.transition(definition, state, args.ticket, args.event, data)
-        checkpoint(project, args.adapter, args.backlog, args.ticket, record, args.event, data)
+        checkpoint(project, provider, args.backlog, args.ticket, record, args.event, data)
         return attempt
 
     return store.update(args.backlog, data["revision"], change)
@@ -89,8 +112,10 @@ def run(args, data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--adapter", required=True, help="effective tickets.adapter setting")
-    parser.add_argument("command", choices=["validate", "publish", "discover", "show", "ticket", "update"])
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--settings", type=json.loads, default={}, help="merged settings as JSON")
+    selection.add_argument("--adapter", help="explicit provider, for example an existing execution binding")
+    parser.add_argument("command", choices=["validate", "publish", "discover", "show", "ticket", "context", "update"])
     parser.add_argument("backlog", nargs="?")
     parser.add_argument("ticket", nargs="?")
     parser.add_argument("event", nargs="?")

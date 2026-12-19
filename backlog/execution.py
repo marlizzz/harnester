@@ -118,3 +118,19 @@ def transition(definition, state, key, event, data):
     state["revision"] += 1
     validate(definition, state)
     return attempt
+
+
+def revise(current, definition, state):
+    require(not any(record["status"] in ACTIVE for record in state["tickets"].values()),
+            "Finish or reconcile the active execution before revising this backlog")
+    previous = {ticket["id"]: ticket for ticket in current["tickets"]}
+    proposed = {ticket["id"]: ticket for ticket in definition["tickets"]}
+    updated = initial(definition)
+    updated["revision"] = state["revision"] + 1
+    for key, record in state["tickets"].items():
+        if record["attempts"]:
+            require(proposed.get(key) == previous[key], f"{key}: retain the attempted ticket unchanged")
+        if key in proposed:
+            updated["tickets"][key] = record
+    validate(definition, updated)
+    return updated

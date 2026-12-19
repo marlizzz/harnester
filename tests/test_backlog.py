@@ -7,10 +7,11 @@ import sys
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from unittest.mock import patch
 
-from backlog import execution
+from backlog import execution, local
 from backlog.local import Local
-from backlog.model import digest, graph
+from backlog.model import digest, graph, legacy_markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -36,8 +37,13 @@ class BacklogTests(unittest.TestCase):
         self.store = Local(self.root)
         self.definition = candidate()
 
-    def cli(self, *args, data=None, success=True, provider="local"):
-        proc = subprocess.run([sys.executable, "-B", str(ROOT / "backlog/cli.py"), "--adapter", provider, *args],
+    def cli(self, *args, data=None, success=True, provider=None, settings=None):
+        selection = []
+        if provider is not None:
+            selection = ["--adapter", provider]
+        if settings is not None:
+            selection = ["--settings", json.dumps(settings)]
+        proc = subprocess.run([sys.executable, "-B", str(ROOT / "backlog/cli.py"), *selection, *args],
                               cwd=self.root, input=json.dumps(data), text=True, capture_output=True)
         if not success:
             self.assertNotEqual(proc.returncode, 0)
@@ -63,22 +69,133 @@ class BacklogTests(unittest.TestCase):
         rendered = [Path(paths[t["id"]]).read_text() for t in d["tickets"]]
         self.assertEqual(review, "\n".join(rendered))
         for ticket, section in zip(d["tickets"], rendered):
-            self.assertTrue(section.startswith(f"# {ticket['id']} — {ticket['title']}\n"))
-            for label in ("Objective", "Scope", "Requirements", "Acceptance Criteria", "Constraints",
-                          "Dependencies", "Source Anchors", "Exclusions"):
+            self.assertTrue(section.startswith(f"# [{ticket['id']}] {ticket['title']}\n"))
+            for label in ("Description", "Scope", "Out of Scope", "Requirements", "Acceptance Criteria",
+                          "Constraints", "Relevant Files", "Dependencies", "Source References"):
                 self.assertIn(f"\n## {label}\n", section)
         self.assertIn("## Acceptance Criteria\n\n- " + "\n- ".join(criteria) + "\n", rendered[0])
 
         # An approved ticket from the previous renderer remains readable and immutable on replay.
         path = Path(paths["display"])
-        legacy = rendered[0].replace("## Acceptance Criteria\n", "## Acceptance\n").replace(
-            "## Source Anchors\n", "## Sources\n")
+        path.parents[1].joinpath("backlog.md").unlink()
+        for ticket in d["tickets"]:
+            Path(paths[ticket["id"]]).write_text(legacy_markdown(ticket))
+        legacy = legacy_markdown(d["tickets"][0], legacy_labels=True)
         path.write_text(legacy)
         self.assertEqual(self.store.publish(d)["outcome"], "reused")
         self.assertEqual(path.read_text(), legacy)
         path.write_text(legacy.replace(criteria[0], "Changed criterion"))
         with self.assertRaisesRegex(ValueError, "Ticket mismatch"):
             self.store.definition(d["id"])
+
+    def test_adapter_settings_context_and_read_only_validation(self):
+        definition = self.definition
+        definition["shared"] = {"requirements": ["Keep records for 30 days."],
+                                "constraints": ["Offline operation."], "sources": ["spec.md § Records"]}
+        definition["tickets"][0]["relevant_files"] = ["ui.py"]
+        settings = {"workflow": {"max_plan_revisions": 1}, "tickets": {"adapter": "local"}}
+        review = self.cli("validate", data=definition, settings=settings)
+        self.assertIn("Keep records for 30 days.", review["backlog_markdown"])
+        self.assertFalse(self.store.home.exists())
+        key = definition["id"]
+        result = self.cli("publish", "--approved", review["digest"], data=definition, settings=settings)
+        folder = Path(result["tickets"]["display"]).parents[1]
+        before = {path: path.read_bytes() for path in folder.rglob("*") if path.is_file()}
+        self.assertEqual(json.loads(before[folder / "graph.json"]), review["graph"])
+        self.assertIn(b"spec.md", before[folder / "backlog.md"])
+        self.assertIn("pending", self.cli("show", key)["backlog_markdown"])
+        context = self.cli("context", key, "display", settings=settings)
+        self.assertEqual(context["shared"], definition["shared"])
+        self.assertEqual(context["provider"], "local")
+        self.assertEqual(context["unmet"], ["capture"])
+        self.assertFalse(context["eligible"])
+        self.assertEqual(context["state"]["status"], "pending")
+        self.assertEqual(context["ticket_markdown"], Path(result["tickets"]["display"]).read_text())
+        self.assertIn("- ui.py", context["ticket_markdown"])
+        self.assertIn("tickets.adapter", self.cli("context", key, "display", success=False,
+                                                  settings={"tickets": {"adapter": "unconfigured"}}))
+        for malformed in ({"tickets": None}, {"tickets": {"adapter": True}}):
+            self.cli("discover", success=False, settings=malformed)
+        for path, contents in before.items():
+            self.assertEqual(path.read_bytes(), contents)
+
+    def test_revision_requires_exact_approval_and_preserves_attempts(self):
+        original = self.definition
+        key = original["id"]
+        self.store.publish(original)
+        attempt = self.cli("update", key, "audit", "claim", data={"revision": 0})["attempt"]
+        edited = copy.deepcopy(original)
+        edited["base_digest"] = digest(original)
+        edited["tickets"][0]["acceptance"] = ["Operators see the latest observation."]
+        reviewed_digest = self.cli("validate", data=edited)["digest"]
+        self.assertIn("active execution", self.cli("publish", "--approved", reviewed_digest,
+                                                   data=edited, success=False))
+        self.cli("update", key, "audit", "failed",
+                 data=dict(revision=1, owner=attempt["owner"], reason="Fixture unavailable"))
+        before = self.cli("show", key)["state"]
+        edited["title"] += " (edited)"
+        self.assertIn("Approval digest", self.cli("publish", "--approved", reviewed_digest,
+                                                  data=edited, success=False))
+        self.assertEqual(self.cli("show", key)["state"], before)
+        new_ticket = copy.deepcopy(edited["tickets"][0])
+        new_ticket.update(id="export", title="Export", dependencies=["capture"])
+        edited["tickets"].append(new_ticket)
+        reviewed_digest = self.cli("validate", data=edited)["digest"]
+        result = self.cli("publish", "--approved", reviewed_digest, data=edited)
+        self.assertEqual(result["outcome"], "revised")
+        self.assertEqual(set(result["tickets"]), {"display", "audit", "capture", "export"})
+        self.assertTrue(all(Path(path).is_file() for path in result["tickets"].values()))
+        after = self.cli("show", key)
+        self.assertEqual(after["state"]["tickets"]["audit"], before["tickets"]["audit"])
+        self.assertEqual(after["state"]["tickets"]["export"], {"status": "pending", "attempts": []})
+        self.assertEqual(after["state"]["revision"], before["revision"] + 1)
+        self.assertEqual(after["graph"], graph(edited))
+        self.assertEqual(self.cli("publish", "--approved", reviewed_digest, data=edited)["outcome"], "reused")
+        self.assertIn("Definition conflict", self.cli("publish", "--approved", digest(original),
+                                                      data=original, success=False))
+        self.cli("update", key, "capture", "claim", data={"revision": before["revision"]}, success=False)
+        edited["base_digest"] = reviewed_digest
+        edited["tickets"][1]["acceptance"] = ["Audit logs include a timestamp."]
+        self.assertIn("attempted ticket", self.cli("publish", "--approved", digest(edited),
+                                                   data=edited, success=False))
+        self.assertEqual(self.cli("show", key)["state"], after["state"])
+
+    def test_interrupted_revision_can_be_replayed(self):
+        original = self.definition
+        key = original["id"]
+        self.store.publish(original)
+        edited = copy.deepcopy(original)
+        edited.update(base_digest=digest(original), title="Updated observations")
+        atomic = local.atomic
+
+        def interrupted(path, content, staging=None):
+            if path.name == "state.json":
+                raise OSError("interrupted before activation")
+            atomic(path, content, staging)
+
+        with patch.object(local, "atomic", interrupted), self.assertRaisesRegex(OSError, "interrupted"):
+            self.store.publish(edited)
+        self.assertEqual(self.store.definition(key), original)
+        self.assertEqual(self.cli("show", key)["state"]["revision"], 0)
+        with ThreadPoolExecutor(2) as pool:
+            outcomes = list(pool.map(lambda _: self.store.publish(edited)["outcome"], range(2)))
+        self.assertCountEqual(outcomes, ["revised", "reused"])
+
+    def test_concurrent_state_claims_share_one_revision(self):
+        self.store.publish(self.definition)
+
+        def claim(key):
+            try:
+                self.store.update(self.definition["id"], 0, lambda definition, state:
+                                  execution.transition(definition, state, key, "claim", {}))
+                return "claimed"
+            except ValueError as error:
+                return str(error)
+
+        with ThreadPoolExecutor(2) as pool:
+            outcomes = list(pool.map(claim, ("capture", "audit")))
+        self.assertCountEqual(outcomes, ["claimed", "Stale state revision; reload"])
+        self.assertEqual(self.cli("show", self.definition["id"])["state"]["revision"], 1)
 
     def test_invalid_graph_and_ticket(self):
         for field, value in (("dependencies", ["unknown"]), ("dependencies", ["display"]),
@@ -200,6 +317,12 @@ class BacklogTests(unittest.TestCase):
         self.assertEqual(final["progress"]["counts"]["completed"], 1)
         self.assertEqual(final["state"]["tickets"]["capture"]["attempts"][0]["commits"], [commit])
         self.assertTrue((self.store.base / key / "tickets/capture.md").is_file())
+        edited = copy.deepcopy(d)
+        edited.update(base_digest=digest(d), title="Updated observations")
+        self.cli("publish", "--approved", digest(edited), data=edited)
+        after = self.cli("context", key, "capture")
+        self.assertEqual(after["state"], final["state"]["tickets"]["capture"])
+        self.assertTrue(self.cli("context", key, "display")["eligible"])
 
     def test_existing_task_and_partial_destination_preserved(self):
         legacy = self.store.home / "tasks" / "audit" / "plan.md"

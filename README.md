@@ -56,7 +56,21 @@ The first invocation presents tickets, source coverage, a dependency diagram, co
 
 The remaining lines illustrate three separate ways to start execution. An empty invocation discovers unfinished backlogs, a backlog ID continues eligible tickets sequentially, and a ticket ID selects one ticket. The workflow resumes interrupted work and pauses at its existing design approval gate. A task description still starts an ordinary standalone workflow.
 
-The local adapter stores approved tickets, index and graph in `.harnester/backlogs/<backlog-id>/` beside durable `state.json`. Temporary per-execution artifacts use `.harnester/tasks/<execution-id>/`. Backlog operations require Python 3.8+ on POSIX. Select an installed adapter in project settings. This release provides `local`.
+The local adapter supports multiple named backlogs under `.harnester/backlogs/`. The directory for each backlog starts with this layout.
+
+```text
+.harnester/backlogs/<backlog-id>/
+  backlog.md
+  backlog.json
+  graph.json
+  state.json
+  tickets/<ticket-id>.md
+  revisions/<approved-digest>/  # added by revisions, with its own overview, definition, graph and tickets
+```
+
+Open the backlog through the adapter for current ticket references and a Markdown overview with live execution progress. To revise a backlog, ask decomposition to update its existing ID. Review and approve the full candidate again. Revisions preserve execution history and do not run the backlog. Existing flat backlogs remain readable without migration.
+
+Temporary execution artifacts use `.harnester/tasks/<execution-id>/`. Backlog operations require Python 3.8+ on POSIX. Select the adapter in the shared settings or override it in the project's `.harnester/settings.yaml`. This release provides `local`.
 
 ```yaml
 tickets:

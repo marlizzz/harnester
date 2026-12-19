@@ -3,4 +3,5 @@ workflow:
   max_review_revisions: 3
   require_design_approval: true
 tickets:
+  # Override in the target project to select another installed adapter.
   adapter: local

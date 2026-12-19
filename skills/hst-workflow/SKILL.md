@@ -15,11 +15,11 @@ Use the single-task pipeline below for a task description. A clear prose task go
 
 ## Backlog loop
 
-Read the physical shared [ticket adapter contract](../../backlog/README.md). Load the configured provider and use its commands from the target root. An approved backlog is immutable. Run a single ticket at a time.
+Read the physical shared [ticket adapter contract](../../backlog/README.md). Load the configured provider and use its commands from the target root. Each approved definition is immutable. Run a single ticket at a time.
 
 1. Load show, validate the snapshots and reconcile the active attempt with the bound workflow state, repository and commits. Report selected backlog, total, all status counts, eligible tickets, unmet prerequisites, next selection and rationale. Distinguish pending tickets held by dependencies from recorded blocked attempts.
 2. Resume active work before claiming new work. A different live owner or unclear ownership requires intervention. Transfer ownership only after confirming the old runner stopped. An outstanding approval suspends the entire backlog. For an explicit ticket selection, report a different active ticket as a blocker.
-3. Select the first eligible ticket returned by progress, or the explicitly requested eligible ticket. The selector ranks by fewest outstanding advisory predecessors then approved index order. claim using the observed revision before creating task artifacts. Use the returned execution ID as the task directory ID, the retrieved ticket as its description, and set the optional task-state backlog binding to provider, backlog_id and ticket_id. Exclusively create a fresh directory; reconcile a pre-existing directory only on confirmed matching identity. Start the bound execution via the adapter. Run the existing preflight and single-task steps below, with preflight before creation of task state.
+3. Select the first eligible ticket returned by progress, or the explicitly requested eligible ticket. The selector ranks by fewest outstanding advisory predecessors then approved index order. Call claim with the observed revision before creating task artifacts. Use the returned execution ID as the task directory ID. Retrieve context for the claimed ticket, use its full Markdown as the description, and bind the task state to provider, backlog_id and ticket_id. Exclusively create a fresh directory; reconcile a pre-existing directory only on confirmed matching identity. Start the bound execution via the adapter. Run the existing preflight and single-task steps below, with preflight before creation of task state.
 4. Mirror each approval pause with await after persisting workflow state and before asking. On explicit approval persist workflow approval and mirror approve. If interrupted between writes, reconcile the exact plan, critique and persisted approval decision before advancing. Re-present the design if approval evidence is incomplete. A requested revision returns to plan and critique for fresh approval; keep the backlog suspended through revision. Preserve all stage output and revision limits.
 5. On isolated failure persist the workflow outcome and mirror failed or blocked with its reason. Preserve recovery artifacts. An explicit cancellation follows the existing cancellation cleanup rules and records cancelled. Stop the loop for suspension, cancellation, required intervention or unrecoverable error. A safe independent pending ticket can proceed after an isolated failure. Do not retry failed, blocked or cancelled attempts automatically.
 6. On success use the bound completion protocol in hst-cleanup. After each ticket reload show and report outcome, counts, newly eligible tickets, remaining blockers and next selection. Continue automatically until completion, the explicit ticket is finished, a gate applies or no eligible work remains. Report the final progress, remaining work and stop reason.
@@ -36,10 +36,10 @@ Invoke `hst-init` if setup is incomplete. Stop if prerequisites remain unmet.
 ## Steps
 
 1. **`hst-discover`.** Use the project profile ensured by preflight.
-2. **`hst-plan`.** Produce and save an implementation plan.
+2. **`hst-plan`.** Produce and save an implementation plan. For managed work, pass the adapter binding and ticket context.
 3. **`hst-critique`.** Assess the plan. Return actionable findings to `hst-plan` for revision. Repeat until approved.
 4. **Design approval.** Apply the approval gate below after critique passes.
-5. **`hst-dev`.** Read the approved plan, implement and verify.
+5. **`hst-dev`.** Read the approved plan, implement and verify. For managed work, pass the adapter binding and ticket context again.
 6. **`hst-review`.** Assess the implementation.
 7. **`hst-resolve`.** Evaluate review findings. Return accepted findings to `hst-dev` for implementation. Repeat review until no actionable findings remain.
 8. **Final verification.** Run the relevant checks and inspect the final changes after review and resolution.

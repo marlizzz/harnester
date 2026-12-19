@@ -15,6 +15,8 @@ Create an actionable implementation plan for a development task.
 
 Establish the task outcome, scope, acceptance criteria, and constraints. Resolve material ambiguities before planning.
 
+For a managed ticket, load the shared [adapter contract](../../backlog/README.md) and retrieve the ticket context before exploring. Use its scope, shared requirements and constraints, sources, dependencies and execution state. Derive verification from the ticket's acceptance criteria. Planning is read-only with respect to the backlog. Standalone planning uses the supplied task context.
+
 ## Workflow
 
 1. **Explore.** Read project instructions, relevant documentation, implementation, dependencies, and tests.
