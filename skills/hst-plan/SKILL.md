@@ -119,6 +119,15 @@ The conversational output must be self-contained and sufficient for the user to 
 
 ## Commit Strategy
 
-Apply the shared [Git commit policy](../../AGENTS.md#git-commits). List proposed commits in execution order. For each commit, state its purpose, intended scope and corresponding tests where applicable. Scale the detail to task complexity. A single proposed boundary is sufficient for a small cohesive change.
+Apply the shared [Git commit policy](../../AGENTS.md#git-commits). Identify each cohesive logical change that can be implemented and verified with only the preceding commits in place. Propose a separate commit for each such change and list the commits in execution order. Apply these boundaries even when the ticket delivers a single feature.
 
-Include the same ordered list under `## Commit Strategy` in the saved plan and in the user-visible plan summary, whether displayed in the terminal or Codex Desktop. Keep each commit's purpose and scope visible in shortened summaries and when presenting the plan for approval.
+For each proposed commit, specify:
+
+- A concise proposed commit message.
+- The scope of the change and its intended outcome.
+- The affected files, including any test files added or updated.
+- The tests that verify the change at that point in the sequence. Identify the applicable checks when automated tests do not apply.
+
+A single commit is sufficient for one cohesive logical change. If the task contains multiple independently verifiable responsibilities and the plan proposes one commit, give an explicit technical justification. Name the responsibilities and explain the coupling or constraint that makes separate commits impractical while keeping each intermediate state consistent, buildable, and testable.
+
+Include the same ordered list and any single-commit justification under `## Commit Strategy` in the saved plan and in the user-visible plan summary, whether displayed in the terminal or Codex Desktop. Keep the required per-commit details visible when shortening the summary or presenting the plan for approval.
