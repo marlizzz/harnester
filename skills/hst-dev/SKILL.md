@@ -20,9 +20,9 @@ For a managed ticket, load the shared [adapter contract](../../backlog/README.md
 ## Workflow
 
 1. **Explore.** Read project instructions, relevant documentation, implementation, tests, and callers. Identify existing working-tree changes.
-2. **Implement.** Make the smallest coherent change satisfying the acceptance criteria. Add or update tests and documentation as needed.
+2. **Implement.** Make the smallest coherent change satisfying the acceptance criteria. Implement or update the required tests alongside the production changes. Update documentation as needed.
 3. **Review.** Inspect the final diff, including new files, for correctness, scope, and unintended changes.
-4. **Verify.** Use discovered commands and project conventions to run relevant tests and static checks after implementation and each revision. Use manual checks where automated verification is insufficient.
+4. **Verify.** Run affected tests, relevant regression suites and static checks after implementation and each revision using the project's commands.
 
 ## Implementation rules
 
@@ -46,9 +46,7 @@ For a managed ticket, load the shared [adapter contract](../../backlog/README.md
 
 ## Testing
 
-- Add or update tests where appropriate for changed observable behavior and contracts, covering relevant positive, negative, boundary, and regression cases. Prefer deterministic, isolated, readable, maintainable tests.
-- Avoid trivial or redundant tests, tests of private details without a meaningful contract, excessive mocking, tests that replicate production implementation, flaky tests, unnecessary external dependencies, and tests written solely for coverage.
-- Never weaken assertions, skip, or remove tests merely to pass; change expected results only when requirements justify it. Never fabricate results or claim unexecuted tests passed. Do not use production resources or real user data without explicit authorization.
+Apply the shared [automated testing policy](../../AGENTS.md#automated-testing). Use the planned tests when a plan exists. Add any required coverage discovered during implementation. Never weaken assertions, skip or remove tests merely to pass. Change expected results only when requirements justify it. Report only test results supported by evidence. Do not use production resources or real user data without explicit authorization.
 
 ## Decision policy
 
@@ -61,8 +59,8 @@ Investigate failures, fix task-related regressions, and rerun affected checks. D
 ## Definition of done
 
 - Acceptance criteria satisfied.
-- Necessary tests and documentation updated.
-- Relevant verification checks passed.
+- Required tests are present and passing under the shared testing policy, and necessary documentation is updated.
+- Other required verification checks passed.
 - Final diff reviewed with no unexplained changes.
 
 Report incomplete or blocked status if any criterion remains unmet or unverified.

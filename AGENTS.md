@@ -54,6 +54,16 @@ Parallel execution requires runtime support and authorization.
 
 Run proportionate checks, inspect the final diff, and report results, limitations, and blockers. Clarify material ambiguities or request authorization before exceeding scope.
 
+## Automated testing
+
+Cover new and changed backend and frontend behavior with automated tests. Include a regression test for each bug fix that would catch the original failure. Follow the target project's test conventions and tooling. Prefer unit tests for isolated business logic, state management, validation and transformations. Use component, integration and end-to-end tests where their scope matches the behavior and risk.
+
+Choose coverage proportional to complexity and risk. Test observable outcomes with meaningful assertions and cover relevant edge cases and failure modes. Avoid redundant tests and arbitrary coverage targets. Keep tests deterministic and maintainable.
+
+Use manual checks to supplement automation. Substitute manual verification for a specific behavior only with an explicit technical justification explaining why suitable automation is impractical. Document the manual check, its result and any remaining gap. When test infrastructure is missing, plan the necessary support.
+
+Before reporting success, verify that required tests exist and pass on the final changes. Report the commands and results, any justified manual substitutions, and missing, failing or unexecuted required tests. Unresolved required testing gaps block completion.
+
 ## Artifacts
 
 Read existing artifacts before updating. Keep them concise, accurate, and evidence-based. Use designated paths only. Preserve user changes and unrelated content throughout. Exclude secrets. Report modified artifact paths and unresolved or unverified information. After successful implementation, verification, commits, and resource cleanup, remove the current task directory as instructed by `hst-cleanup`; retain it for recovery otherwise.

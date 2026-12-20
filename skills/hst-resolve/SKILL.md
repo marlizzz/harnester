@@ -20,7 +20,7 @@ Establish the task scope, acceptance criteria, project context, and review findi
 1. **Validate.** Evaluate each finding against the implementation, requirements, and project conventions. Verify its validity, impact, and severity.
 2. **Classify.** Mark each finding as Accepted, Rejected, or Deferred, with justification.
 3. **Implement.** Use the `hst-dev` skill to address accepted findings.
-4. **Verify.** Confirm that accepted findings are resolved without introducing regressions.
+4. **Verify.** Confirm each accepted finding is resolved and rerun affected tests for the revised changes. Apply the shared [automated testing policy](../../AGENTS.md#automated-testing) to fixes and keep unresolved required testing gaps or failures recorded as blockers.
 
 ## Rules
 

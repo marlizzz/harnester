@@ -112,5 +112,5 @@ The conversational output must be self-contained and sufficient for the user to 
 - Describe the proposed changes, how they interact, and existing functionality to reuse.
 - Describe relevant data flow, interfaces, and dependencies.
 - Justify significant technical decisions and trade-offs.
-- Specify concrete test scenarios, edge cases, regression risks, verification commands, and success criteria proportional to scope and risk.
+- Apply the shared [automated testing policy](../../AGENTS.md#automated-testing). Map changed behavior and acceptance criteria to required automated tests. Identify test types, files to add or update, expected outcomes, relevant edge cases and failure modes, and verification commands. Plan the minimum necessary testing infrastructure when it is missing. Document any technically justified manual substitution.
 - Give another agent enough detail to implement the plan without repeating the design process.

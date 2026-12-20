@@ -36,7 +36,7 @@ Validate the plan against the task requirements and actual codebase. Assess:
 - Whether the plan is sufficiently structured, readable, and specific for human review and implementation.
 - Dependencies, integration points, and implementation sequencing.
 - Regression, reliability, compatibility, security, and performance risks.
-- Test strategy and verification sufficiency.
+- Compliance with the shared [automated testing policy](../../AGENTS.md#automated-testing). Check that planned tests cover changed behavior and regressions, that scenarios and commands are actionable, and that necessary infrastructure or technically justified manual substitutions are accounted for.
 - Implementation readiness: another agent can execute without significant redesign.
 
 Challenge assumptions and technical decisions with repository evidence. A plan that only restates requirements does not merit approval.

@@ -5,7 +5,7 @@ description: Execute a standalone task or discover, run and resume approved back
 
 # Workflow
 
-Read shared `../../AGENTS.md` relative to this skill's physical directory for root and artifact conventions.
+Read shared `../../AGENTS.md` relative to this skill's physical directory for root and artifact conventions and the [automated testing policy](../../AGENTS.md#automated-testing).
 
 Execute a development task using Harnester skills sequentially.
 
@@ -42,7 +42,7 @@ Invoke `hst-init` if setup is incomplete. Stop if prerequisites remain unmet.
 5. **`hst-dev`.** Read the approved plan, implement and verify. For managed work, pass the adapter binding and ticket context again.
 6. **`hst-review`.** Assess the implementation.
 7. **`hst-resolve`.** Evaluate review findings. Return accepted findings to `hst-dev` for implementation. Repeat review until no actionable findings remain.
-8. **Final verification.** Run the relevant checks and inspect the final changes after review and resolution.
+8. **Final verification.** Inspect the final changes and run required automated tests and other relevant checks after review and resolution. Record test evidence for the final changes under the shared policy before recording successful verification.
 9. **Commit check.** Ensure all task-related implementation changes are committed before cleanup.
 10. **`hst-cleanup`.** After successful execution, release eligible task-owned resources, report cleanup results, and remove the task directory.
 
@@ -121,12 +121,12 @@ Store state and artifacts in the current project's `.harnester/tasks/<task-id>/`
 - Register artifacts immediately after creation.
 - Register resource allocation intent before creation.
 - Update resource status after allocation or release.
-- Record blockers and failures, including failed or unexecuted required verification, in `workflow.blockers`.
+- Record blockers and failures in `workflow.blockers`, including missing required tests and failed or unexecuted required verification. Clear each testing blocker only when evidence shows it has been resolved.
 - Update `updated_at` on every write.
 - Write state atomically as described in the shared instructions.
 - Preserve state on interruption, failure, or while awaiting approval.
 
 ### Completion
 
-- Mark the task completed only after all required verification passes, task changes are committed, and resource cleanup succeeds; failed or unexecuted required checks prevent completion.
+- Mark the task completed only when the shared testing gate and other required verification pass, task changes are committed, and resource cleanup succeeds. Preserve blockers and recovery artifacts when the gate is unmet.
 - Record and report cleanup results before removing the successful task directory as directed by `hst-cleanup`. Preserve it if cleanup fails.

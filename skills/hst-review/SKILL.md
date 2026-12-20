@@ -19,7 +19,7 @@ Establish the task scope, acceptance criteria, project instructions, and changes
 
 1. **Explore.** Read relevant requirements, project instructions, implementation, tests, and affected components.
 2. **Inspect.** Review the complete diff, including new files, against the review criteria. Trace affected behavior and dependencies where necessary.
-3. **Verify.** Run relevant tests and static checks when needed to confirm findings.
+3. **Verify.** Confirm relevant required automated tests passed on the changes under review. Run them when passing evidence is missing, stale or inconclusive. Run static checks as needed to confirm findings.
 4. **Report.** Produce prioritized, evidence-based, actionable findings.
 
 ## Review criteria
@@ -31,7 +31,7 @@ Establish the task scope, acceptance criteria, project instructions, and changes
 - **Reliability:** error handling, edge cases, concurrency, and resource management.
 - **Security:** authorization, input validation, vulnerabilities, and sensitive data exposure.
 - **Performance:** inefficient algorithms, redundant operations, queries, and resource usage.
-- **Testing:** changed behavior and regression coverage; meaningful, correct assertions; isolation, determinism, readability, and maintainability; excessive mocking or coupling to implementation; unauthorized weakening or removal of tests.
+- **Testing:** assess compliance with the shared [automated testing policy](../../AGENTS.md#automated-testing). Identify missing tests for changed behavior, edge cases and failure modes. Check assertions for meaning and correctness, assess maintainability and isolation, and flag excessive mocking, implementation coupling or unjustified weakening of tests.
 - **Compatibility:** breaking changes, contracts, and backward compatibility.
 - **Scope:** unrelated changes, unnecessary dependencies, and refactoring.
 
@@ -55,6 +55,7 @@ Establish the task scope, acceptance criteria, project instructions, and changes
 
 - All relevant changes and review criteria have been assessed.
 - Findings are supported by evidence and classified by severity.
+- Approve only when the shared testing gate is met. Request changes for missing coverage or test failures that require a fix. Use Blocked when required verification cannot be established.
 - Verification limitations are documented.
 
 ## Output Format

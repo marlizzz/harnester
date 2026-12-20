@@ -56,7 +56,7 @@ Inspect the optional workflow-state backlog binding before releasing resources o
 
 ## Task Directory Cleanup
 
-- Remove the task directory, including its state and artifacts, after successful implementation, verification, commits, and resource cleanup.
+- Remove the task directory, including its state and artifacts, after successful implementation, verification, commits, and resource cleanup. For successful development tasks, confirm that verification evidence meets the shared [automated testing policy](../../AGENTS.md#automated-testing) before removing the directory.
 - Preserve task state and artifacts for interrupted, blocked, failed, or approval-pending tasks to support recovery.
 - Preserve the task directory if cleanup fails.
 - Never delete artifacts or resources belonging to other tasks.
