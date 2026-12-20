@@ -62,7 +62,8 @@ class BacklogTests(unittest.TestCase):
 
     def test_review_includes_each_complete_published_ticket(self):
         d = self.definition
-        criteria = ["Observations appear in capture order.", "Each observation shows its timestamp."]
+        criteria = ["Observations appear in capture order.",
+                    "Each observation shows its timestamp\nin the viewer's time zone."]
         d["tickets"][0]["acceptance"] = criteria
         review = self.cli("validate", data=d)["tickets_markdown"]
         paths = self.store.publish(d)["tickets"]
@@ -73,7 +74,8 @@ class BacklogTests(unittest.TestCase):
             for label in ("Description", "Scope", "Out of Scope", "Requirements", "Acceptance Criteria",
                           "Constraints", "Relevant Files", "Dependencies", "Source References"):
                 self.assertIn(f"\n## {label}\n", section)
-        self.assertIn("## Acceptance Criteria\n\n- " + "\n- ".join(criteria) + "\n", rendered[0])
+        self.assertIn("## Acceptance Criteria\n\n- Observations appear in capture order.\n"
+                      "- Each observation shows its timestamp\n  in the viewer's time zone.\n", rendered[0])
 
         # An approved ticket from the previous renderer remains readable and immutable on replay.
         path = Path(paths["display"])
@@ -87,6 +89,47 @@ class BacklogTests(unittest.TestCase):
         path.write_text(legacy.replace(criteria[0], "Changed criterion"))
         with self.assertRaisesRegex(ValueError, "Ticket mismatch"):
             self.store.definition(d["id"])
+
+    def test_validate_rejects_malformed_ticket_structure_without_writing(self):
+        cases = (
+            ("title", "Display\r\n## Scope", "title must fit on one line"),
+            ("acceptance", "One observation appears.", "invalid acceptance"),
+            ("acceptance", [], "empty acceptance"),
+            ("acceptance", ["   "], "invalid acceptance"),
+            ("acceptance", ["- One observation appears."], "acceptance entry 1 contains a Markdown list marker"),
+            ("acceptance", ["Observations appear.\n  2) Timestamps appear."],
+             "acceptance entry 1 contains a Markdown list marker"),
+        )
+        for field, value, message in cases:
+            with self.subTest(field=field, value=value):
+                definition = candidate()
+                definition["tickets"][0][field] = value
+                self.assertIn(message, self.cli("validate", data=definition, success=False))
+        self.assertFalse(self.store.home.exists())
+
+    def test_publish_checks_ticket_format_and_preserves_legacy_replay(self):
+        definition = self.definition
+        key = definition["id"]
+        definition["tickets"][0]["acceptance"] = ["- One observation appears."]
+        args = ("publish", "--approved", digest(definition))
+        self.assertIn("Markdown list marker", self.cli(*args, data=definition, success=False))
+        self.assertFalse((self.store.base / key).exists())
+
+        # Simulate a bundle published before the format check existed.
+        with patch.object(local, "validate_ticket_format"):
+            published = self.store.publish(definition)
+        path = Path(published["tickets"]["display"])
+        original = path.read_bytes()
+        self.assertEqual(self.cli(*args, data=definition)["outcome"], "reused")
+        self.assertEqual(path.read_bytes(), original)
+        self.assertEqual(self.cli("show", key)["definition"], definition)
+
+        proposed = copy.deepcopy(definition)
+        proposed["base_digest"] = digest(definition)
+        proposed["tickets"][0]["acceptance"] = ["1. One observation appears."]
+        self.assertIn("Markdown list marker", self.cli("publish", "--approved", digest(proposed),
+                                                       data=proposed, success=False))
+        self.assertEqual(self.cli("show", key)["definition"], definition)
 
     def test_adapter_settings_context_and_read_only_validation(self):
         definition = self.definition

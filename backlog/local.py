@@ -9,6 +9,7 @@ import tempfile
 
 from . import execution
 from .model import digest, encoded, graph, identifier, legacy_markdown, markdown, overview, require
+from .model import validate_ticket_format
 
 
 def directory(path, create=False):
@@ -159,6 +160,7 @@ class Local:
             directory(folder)
             if not folder.exists():
                 require("base_digest" not in definition, "Revision requires an existing backlog")
+                validate_ticket_format(definition)
                 self.stage_bundle(folder, definition, dag, execution.initial(definition))
                 outcome = "created"
             else:
@@ -172,6 +174,7 @@ class Local:
                 else:
                     require(definition.get("base_digest") == state["definition_digest"],
                             "Definition conflict: supply the current base_digest, then validate and approve again")
+                    validate_ticket_format(definition)
                     updated = execution.revise(current, definition, state)
                     directory(revisions, True)
                     sync_dir(folder)

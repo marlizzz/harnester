@@ -33,6 +33,7 @@ def digest(value):
 
 SHARED_FIELDS = ("sources", "requirements", "constraints", "engineering_instructions",
                  "scope", "exclusions", "open_decisions")
+LIST_MARKER = re.compile(r"(?:[-+*]|[0-9]{1,9}[.)])(?:[ \t]|$)")
 
 
 def graph(definition):
@@ -88,6 +89,18 @@ def graph(definition):
         done.update(wave)
     return dict(nodes=list(deps), hard=[[p, k] for k, parents in deps.items() for p in parents],
                 waves=waves, **relations)
+
+
+def validate_ticket_format(definition):
+    """Check inputs to the Markdown renderer after graph validation."""
+    for ticket in definition["tickets"]:
+        key = ticket["id"]
+        require("\n" not in ticket["title"] and "\r" not in ticket["title"],
+                f"{key}: title must fit on one line")
+        for index, criterion in enumerate(ticket["acceptance"], start=1):
+            require(not any(LIST_MARKER.match(line.lstrip()) for line in criterion.splitlines()),
+                    f"{key}: acceptance entry {index} contains a Markdown list marker; "
+                    "supply separate unbulleted criteria")
 
 
 def legacy_markdown(ticket, *, legacy_labels=False):
