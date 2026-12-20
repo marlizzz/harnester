@@ -92,6 +92,7 @@ The plan must include:
 - Objective and scope.
 - Implementation Design (see below).
 - Implementation steps.
+- Commit Strategy (see below).
 - Risks and assumptions, where applicable.
 
 ## Output Delivery
@@ -103,6 +104,7 @@ Save the complete plan to the task artifact and present a readable implementatio
 - New and modified components, classes, functions, and interfaces.
 - Significant risks, assumptions, and trade-offs.
 - Testing and verification strategy.
+- Proposed commit strategy.
 
 The conversational output must be self-contained and sufficient for the user to assess the proposed design without opening files. A file path, completion notification, or generic summary does not satisfy this requirement. Report any unresolved blockers.
 
@@ -114,3 +116,7 @@ The conversational output must be self-contained and sufficient for the user to 
 - Justify significant technical decisions and trade-offs.
 - Apply the shared [automated testing policy](../../AGENTS.md#automated-testing). Map changed behavior and acceptance criteria to required automated tests. Identify test types, files to add or update, expected outcomes, relevant edge cases and failure modes, and verification commands. Plan the minimum necessary testing infrastructure when it is missing. Document any technically justified manual substitution.
 - Give another agent enough detail to implement the plan without repeating the design process.
+
+## Commit Strategy
+
+Apply the shared [Git commit policy](../../AGENTS.md#git-commits). Identify each proposed commit's purpose, scope, corresponding tests and ordering. Scale the detail to task complexity. A single proposed boundary is sufficient for a small cohesive change.

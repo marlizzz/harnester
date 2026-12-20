@@ -36,14 +36,7 @@ For a managed ticket, load the shared [adapter contract](../../backlog/README.md
 
 ## Commit Management
 
-- Discover and follow project-specific Git conventions, commit guidelines, and relevant commit history.
-- Create focused, logically grouped commits with clear messages.
-- Commit verified implementation changes before completing the task.
-- Stage only changes belonging to the current task.
-- Never commit unrelated user changes, secrets, or temporary artifacts.
-- Do not bypass Git hooks.
-- Do not amend existing commits or rewrite history without authorization.
-- Do not push unless explicitly requested.
+Apply the shared [Git commit policy](../../AGENTS.md#git-commits). Use the plan's Commit Strategy as guidance and adjust boundaries or ordering when implementation reveals a more cohesive grouping. For each completed logical change, inspect and verify its contents, then commit it before moving on when feasible. Apply the same process to review fixes.
 
 ## Testing
 
@@ -63,6 +56,7 @@ Investigate failures, fix task-related regressions, and rerun affected checks. D
 - Required tests are present and passing under the shared testing policy, and necessary documentation is updated.
 - Other required verification checks passed.
 - Final diff reviewed with no unexplained changes.
+- Completed task changes are committed under the shared policy.
 
 Report incomplete or blocked status if any criterion remains unmet or unverified.
 
@@ -70,6 +64,7 @@ Report incomplete or blocked status if any criterion remains unmet or unverified
 
 Report:
 - Status and changes.
+- Commit hashes and subjects created in this implementation round.
 - Setup, build, migration and verification commands actually run and their results, as applicable.
 - Skipped checks and reasons.
 - Failures and unverified behavior.

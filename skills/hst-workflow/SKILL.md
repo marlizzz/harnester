@@ -43,7 +43,7 @@ Invoke `hst-init` if setup is incomplete. Stop if prerequisites remain unmet.
 6. **`hst-review`.** Assess the implementation.
 7. **`hst-resolve`.** Evaluate review findings. Return accepted findings to `hst-dev` for implementation. Repeat review until no actionable findings remain.
 8. **Final verification.** Inspect the final changes and run required automated tests and other relevant checks after review and resolution. Record test evidence for the final changes under the shared policy before recording successful verification.
-9. **Commit check.** Ensure all task-related implementation changes are committed before cleanup.
+9. **Commit check.** Check the incremental commits against the complete task changes before cleanup. Confirm completed task changes are committed and the task commits are reachable from the final HEAD. Return any verified but uncommitted task changes to `hst-dev` under the shared [Git commit policy](../../AGENTS.md#git-commits) and recheck before cleanup.
 10. **`hst-cleanup`.** After successful execution, release eligible task-owned resources, report cleanup results, and remove the task directory.
 
 ## Rules
@@ -59,7 +59,7 @@ Invoke `hst-init` if setup is incomplete. Stop if prerequisites remain unmet.
 - Stop and report unresolved findings when a limit is reached.
 - Require relevant verification after implementation and every implementation revision.
 - On explicit task cancellation, invoke `hst-cleanup` and preserve the cancelled status. Preserve resources needed to resume interrupted or blocked tasks. Cleanup can be retried independently.
-- Report final results.
+- Include the hashes and subjects of all commits created for the task, including review fixes, in the final summary even when work is blocked. For backlog execution, associate them with their tickets.
 
 ## Design Approval
 
@@ -83,7 +83,7 @@ Present skill outputs in the conversation as each stage completes, independently
 
 - Plan: the complete implementation plan.
 - Critique: verdict, findings count by severity, individual findings, recommendations, and assessment limitations.
-- Dev: implementation summary, setup and execution results, and remaining blockers.
+- Dev: implementation summary, setup and execution results, commits created in the round, and remaining blockers.
 - Review: verdict, findings count by severity, individual findings, code references, and verification limitations.
 - Resolve: accepted and rejected findings with justification.
 - Cleanup: released resources and removed artifacts.
@@ -94,8 +94,7 @@ Present findings before addressing them. Do not replace individual findings with
 
 - Complete all required implementation and review iterations.
 - Run final verification.
-- Commit all verified task-related changes following project rules.
-- Report commit hashes and messages.
+- Confirm the commit check has passed.
 - Execute cleanup.
 - Report the final task outcome.
 

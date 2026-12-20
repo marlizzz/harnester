@@ -74,6 +74,14 @@ Use manual checks to supplement automation. Substitute manual verification for a
 
 Before reporting success, verify that required tests exist and pass on the final changes. Report the commands and results, any justified manual substitutions, and missing, failing or unexecuted required tests. Unresolved required testing gaps block completion.
 
+## Git commits
+
+Make each commit one cohesive logical change. A small ticket may fit in one commit. Split larger tickets at meaningful boundaries and avoid artificial fragmentation or commit-count targets. Include the automated tests for changed behavior in the same commit as the behavior they verify. Follow project Git conventions and write concise, descriptive commit messages.
+
+Commit each logical change after verifying it. Check the proposed contents against the preceding commits without relying on pending changes. Leave each commit consistent, buildable and testable wherever technically feasible. Document any technical constraint that prevents this. Inspect the staged diff and include only task-owned changes. Preserve unrelated work, including existing staged changes. Keep secrets and temporary artifacts out of commits, and respect Git hooks.
+
+Preserve the logical commit history. Squash, amend or otherwise rewrite existing commits only with explicit authorization. Push only when explicitly requested.
+
 ## Artifacts
 
 Read existing artifacts before updating. Keep them concise, accurate, and evidence-based. Use designated paths only. Preserve user changes and unrelated content throughout. Exclude secrets. Report modified artifact paths and unresolved or unverified information. After successful implementation, verification, commits, and resource cleanup, remove the current task directory as instructed by `hst-cleanup`; retain it for recovery otherwise.

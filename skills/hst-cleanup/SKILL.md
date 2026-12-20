@@ -15,6 +15,8 @@ using the shared task state instructions. Inspect task status, artifacts, resour
 metadata. If the task or state is ambiguous or invalid, stop without removal
 and report it. Preserve resources needed to resume interrupted or blocked work.
 
+Before cleaning up successful development work, verify that all completed task-related changes are committed and the task commits are reachable from the final HEAD. Preserve the logical history under the shared [Git commit policy](../../AGENTS.md#git-commits). If task changes remain uncommitted, report them and preserve recovery artifacts for `hst-dev`.
+
 ## Workflow
 
 1. Persist `cleanup.status: in_progress`. Reconcile each registered resource's
