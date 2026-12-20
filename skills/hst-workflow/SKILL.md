@@ -39,7 +39,7 @@ Invoke `hst-init` if setup is incomplete. Stop if prerequisites remain unmet.
 2. **`hst-plan`.** Produce and save an implementation plan. For managed work, pass the adapter binding and ticket context.
 3. **`hst-critique`.** Assess the plan. Return actionable findings to `hst-plan` for revision. Repeat until approved.
 4. **Design approval.** Apply the approval gate below after critique passes.
-5. **`hst-dev`.** Read the approved plan, implement and verify. For managed work, pass the adapter binding and ticket context again.
+5. **`hst-dev`.** Once the design gate is satisfied, read the approved plan. Prepare the application environment, implement and verify under the shared [environment and command execution rules](../../AGENTS.md#environment-and-command-execution). For managed work, pass the adapter binding and ticket context again.
 6. **`hst-review`.** Assess the implementation.
 7. **`hst-resolve`.** Evaluate review findings. Return accepted findings to `hst-dev` for implementation. Repeat review until no actionable findings remain.
 8. **Final verification.** Inspect the final changes and run required automated tests and other relevant checks after review and resolution. Record test evidence for the final changes under the shared policy before recording successful verification.
@@ -83,7 +83,7 @@ Present skill outputs in the conversation as each stage completes, independently
 
 - Plan: the complete implementation plan.
 - Critique: verdict, findings count by severity, individual findings, recommendations, and assessment limitations.
-- Dev: implementation summary and verification results.
+- Dev: implementation summary, setup and execution results, and remaining blockers.
 - Review: verdict, findings count by severity, individual findings, code references, and verification limitations.
 - Resolve: accepted and rejected findings with justification.
 - Cleanup: released resources and removed artifacts.

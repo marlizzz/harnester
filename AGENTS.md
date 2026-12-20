@@ -54,6 +54,16 @@ Parallel execution requires runtime support and authorization.
 
 Run proportionate checks, inspect the final diff, and report results, limitations, and blockers. Clarify material ambiguities or request authorization before exceeding scope.
 
+## Environment and command execution
+
+Execute the commands needed to finish authorized work, including environment setup, dependency installation, builds, migrations and verification. Use project instructions, manifests, lockfiles and scripts to select commands and confirm their scope. Reuse an existing environment after checking its runtime, dependencies and configuration against the task. Where prerequisites are missing, create the needed Python virtual environment, install Python or Node.js dependencies with the project's tools, and configure task-local services or settings. Prefer isolated setup and preserve unrelated environments and settings. Register disposable resources through the existing task-state procedure when running in a workflow.
+
+Check the configured target before running a migration or any command that changes data or shared resources. Use authorized local or disposable targets for verification. Shared or production changes require scope and authorization covering the specific operation. Apply existing permissions and approval gates before execution.
+
+Check exit status and the expected outcome before moving on. Diagnose failures, fix and safely retry recoverable steps, and continue unaffected work. Ask the user to intervene only when progress requires permissions, credentials, an unavailable external resource, required approval, or a consequential operation outside the authorized scope. Report what actually ran, the result, and any remaining blocker. Label planned or unexecuted commands accordingly.
+
+Planning and discovery may inspect prerequisites and identify commands within their scope. Leave installs, builds, migrations and other execution-stage setup to the execution stage. Review may run verification with an existing compatible environment or authorized disposable setup. Keep review setup and checks from modifying the implementation or shared environments.
+
 ## Automated testing
 
 Cover new and changed backend and frontend behavior with automated tests. Include a regression test for each bug fix that would catch the original failure. Follow the target project's test conventions and tooling. Prefer unit tests for isolated business logic, state management, validation and transformations. Use component, integration and end-to-end tests where their scope matches the behavior and risk.

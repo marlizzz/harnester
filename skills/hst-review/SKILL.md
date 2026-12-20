@@ -19,7 +19,7 @@ Establish the task scope, acceptance criteria, project instructions, and changes
 
 1. **Explore.** Read relevant requirements, project instructions, implementation, tests, and affected components.
 2. **Inspect.** Review the complete diff, including new files, against the review criteria. Trace affected behavior and dependencies where necessary.
-3. **Verify.** Confirm relevant required automated tests passed on the changes under review. Run them when passing evidence is missing, stale or inconclusive. Run static checks as needed to confirm findings.
+3. **Verify.** Confirm relevant required automated tests passed on the changes under review. Run them when passing evidence is missing, stale or inconclusive. Run static checks as needed to confirm findings. Apply the review boundary in the shared [environment and command execution rules](../../AGENTS.md#environment-and-command-execution) when preparing to run checks.
 4. **Report.** Produce prioritized, evidence-based, actionable findings.
 
 ## Review criteria

@@ -35,7 +35,7 @@ For a managed ticket, load the shared [adapter contract](../../backlog/README.md
 - Avoid speculative changes and premature abstractions.
 - Keep the plan concise and implementation-oriented.
 - Base decisions on repository evidence.
-- Do not implement changes.
+- Keep implementation and environment setup for the execution stage. Identify prerequisites and any necessary setup, build or migration commands in the plan under the shared [environment and command execution rules](../../AGENTS.md#environment-and-command-execution).
 - Prioritize human-readable, maintainable code with clear control flow. Avoid unnecessary method extraction, excessive indirection, and trivial single-use helpers. Extract methods only when they improve readability, encapsulate meaningful behavior, or enable reuse.
 
 ## Decision policy
