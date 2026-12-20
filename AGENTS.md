@@ -20,9 +20,11 @@ Use the shared schema as the reference for task-state fields and status values. 
 
 ## Project Profile
 
-Read `.harnester/project.json` in the target project if present. Use it for structure, stack, dependencies, services, and commands. Verify missing, stale, conflicting, or consequential facts against the repository. Listed commands imply neither execution nor safety. Never invent facts.
+Load and reuse the target project's `.harnester/project.json` for structure, stack, dependencies, services, and commands across tasks, tickets, and resumes. Check that it is a version 1 JSON object and that any known fields present have the types documented in [the profile format](skills/hst-discover/SKILL.md#profile-format). Require a readable regular file at a non-symlinked profile path inside the project runtime directory. Use `python3 <shared-root>/skills/hst-discover/check-profile.py <target-root>` when Python is available. This read-only check exits 0 for a valid profile, 1 for a missing or invalid one, and 2 for an unsafe or unreadable path. Otherwise apply the same checks directly.
 
-Use `hst-discover` when requested or needed to create or refresh the profile. Report unresolved conflicts. Architecture and coding conventions belong in `AGENTS.md`.
+Use `hst-discover` only for a missing, invalid, demonstrably outdated, or explicitly requested profile refresh. Establish staleness from concrete evidence, such as a recorded manifest or directory being removed, or a known change to the configuration or script defining a recorded fact. Check relevant paths and evidence already available to the task. Avoid repository-wide inventories, command execution and freshness checks based solely on age, ticket identity, Git revision or ordinary source edits. Verify missing, conflicting, or consequential facts when needed for the task. Listed commands imply neither execution nor safety.
+
+When implementation changes project structure, stack, dependencies, infrastructure, or development commands, use targeted `hst-discover` to refresh the affected fields from the changed evidence. Report unresolved conflicts. Architecture and coding conventions belong in `AGENTS.md`.
 
 ## Skills
 

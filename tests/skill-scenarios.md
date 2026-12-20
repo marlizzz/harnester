@@ -10,3 +10,10 @@ Exercise these scenarios in a disposable target project. The Python suite checks
 ## Consume an approved ticket through the adapter
 
 Publish the observations fixture into a scratch project using the validated digest. Ask planning to plan the managed ticket `display`. Verify it resolves the configured provider and ticket identity, loads `context`, uses the full ticket and shared context, and derives checks from the acceptance criteria. Confirm planning leaves execution state unchanged and reports the unmet `capture` prerequisite. Invoke workflow for `display` and confirm it declines to claim before `capture` completes. After completion, confirm workflow can claim `display` and supplies the binding and complete context to planning and development. Confirm the usual design gate still applies and development implements the approved scope. Repeat with a prose task and confirm it needs no adapter lookup.
+
+## Reuse the project profile
+
+1. Start a prose task in an uninitialized project. Confirm init creates the profile once and workflow proceeds to planning without a second discovery pass. Keep the profile and run another prose task and two approved tickets that edit ordinary source. Confirm the same profile bytes and no discovery invocation, including after resuming from the design gate.
+2. In an initialized project, try a missing profile, malformed JSON, a removed recorded manifest, and an explicit refresh request in separate runs. Confirm each invokes discovery before planning and subsequent tickets reuse the result. Verify standalone init reports an invalid profile and preserves its bytes.
+3. Implement a change that replaces a recorded test command or dependency manifest. Confirm the relevant profile fields are refreshed before workflow completion and unrelated fields survive. Interrupt after implementation commits and resume. Confirm verification picks up any pending profile update without redoing completed implementation.
+4. Resume a legacy task saved at `current_step: discover` with a valid profile. Confirm planning is next, historical entries are preserved, and no new discovery step is recorded.

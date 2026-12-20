@@ -32,7 +32,11 @@ $hst-workflow Add a health check endpoint.
 
 ## Project files
 
-Harnester keeps its files in the project's `.harnester/` folder. with project and tasks metadata.
+Harnester keeps project and task data in the project's `.harnester/` folder.
+Workflow preflight validates and reuses `.harnester/project.json` across tasks,
+tickets and resumes. Use `hst-discover` to request a refresh. Harnester also
+refreshes the profile when it is missing, invalid or demonstrably out of date,
+and updates affected fields when implementation changes the facts they record.
 
 To override settings within a specific project, create `.harnester/settings.yaml`. For example, this lets Harnester revise its code once in response to review feedback. Other settings keep their defaults.
 

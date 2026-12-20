@@ -21,7 +21,7 @@ For a managed ticket, load the shared [adapter contract](../../backlog/README.md
 
 1. **Explore.** Read project instructions, relevant documentation, implementation, tests, and callers. Identify existing working-tree changes.
 2. **Prepare.** Apply the shared [environment and command execution rules](../../AGENTS.md#environment-and-command-execution) to make the prerequisites for implementation and verification usable.
-3. **Implement.** Make the smallest coherent change satisfying the acceptance criteria. Implement or update the required tests alongside the production changes. Update documentation as needed.
+3. **Implement.** Make the smallest coherent change satisfying the acceptance criteria. Implement or update the required tests alongside the production changes. Update documentation as needed and apply the shared [profile refresh rules](../../AGENTS.md#project-profile) to implementation changes, including review fixes.
 4. **Review.** Inspect the final diff, including new files, for correctness, scope, and unintended changes.
 5. **Verify.** Run necessary builds and authorized migrations when the change requires them. Run affected tests, relevant regression suites and static checks after implementation and each revision using the project's commands.
 

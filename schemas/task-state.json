@@ -79,7 +79,7 @@
       ],
       "properties": {
         "current_step": {
-          "description": "Currently executing or interrupted workflow step. Null when no step is active.",
+          "description": "Currently executing or interrupted workflow step. Null when no step is active. The discover value is retained for legacy executions.",
           "enum": [
             "discover",
             "plan",
@@ -92,7 +92,7 @@
           ]
         },
         "completed_steps": {
-          "description": "Successfully completed workflow steps in execution order. Repeated steps are allowed for revision loops.",
+          "description": "Successfully completed workflow steps in execution order. Repeated steps are allowed for revision loops. Existing discover entries are retained for legacy executions.",
           "type": "array",
           "items": {
             "enum": [

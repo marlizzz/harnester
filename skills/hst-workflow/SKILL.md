@@ -1,6 +1,6 @@
 ---
 name: hst-workflow
-description: Execute a standalone task or discover, run and resume approved backlogs sequentially using Harnester's discovery, planning, critique, development, review, resolution, and cleanup skills.
+description: Execute a standalone development task or discover, run and resume approved backlogs sequentially through planning, critique, development, review, resolution, and cleanup.
 ---
 
 # Workflow
@@ -30,21 +30,30 @@ On restart a claimed attempt can initialize its reserved execution ID if absent.
 
 Before creating or resuming task state, resolve both roots and read `hst-init`.
 Check its prerequisites, including installed files, settings, instruction
-references, runtime directory, Git exclusions where applicable, and profile.
-Invoke `hst-init` if setup is incomplete. Stop if prerequisites remain unmet.
+references, runtime directory, and Git exclusions where applicable. Invoke
+`hst-init` if setup is incomplete.
+
+Load the project profile using the shared [profile checks](../../AGENTS.md#project-profile).
+Reuse a valid profile unless there is concrete evidence of staleness or the user
+requested a refresh. Honor an explicit refresh once per request, including in
+a multi-ticket run. If init just created and validated the profile, reuse that
+result. If init attempted discovery and could not finish, report its blocker.
+Otherwise invoke `hst-discover` only for the shared refresh triggers and revalidate
+after discovery. Stop if setup or profile validation remains blocked.
+Use this preflight for prose tasks, backlog tickets and resumed execution. An
+attempt already in cleanup or verified by the adapter continues cleanup only.
 
 ## Steps
 
-1. **`hst-discover`.** Use the project profile ensured by preflight.
-2. **`hst-plan`.** Produce and save an implementation plan. For managed work, pass the adapter binding and ticket context.
-3. **`hst-critique`.** Assess the plan. Return actionable findings to `hst-plan` for revision. Repeat until approved.
-4. **Design approval.** Apply the approval gate below after critique passes.
-5. **`hst-dev`.** Once the design gate is satisfied, read the approved plan. Prepare the application environment, implement and verify under the shared [environment and command execution rules](../../AGENTS.md#environment-and-command-execution). For managed work, pass the adapter binding and ticket context again.
-6. **`hst-review`.** Assess the implementation.
-7. **`hst-resolve`.** Evaluate review findings. Return accepted findings to `hst-dev` for implementation. Repeat review until no actionable findings remain.
-8. **Final verification.** Inspect the final changes and run required automated tests and other relevant checks after review and resolution. Record test evidence for the final changes under the shared policy before recording successful verification.
-9. **Commit check.** Check the incremental commits against the complete task changes before cleanup. Confirm completed task changes are committed and the task commits are reachable from the final HEAD. Return any verified but uncommitted task changes to `hst-dev` under the shared [Git commit policy](../../AGENTS.md#git-commits) and recheck before cleanup.
-10. **`hst-cleanup`.** After successful execution, release eligible task-owned resources, report cleanup results, and remove the task directory.
+1. **`hst-plan`.** Produce and save an implementation plan using the project profile from preflight. For managed work, pass the adapter binding and ticket context.
+2. **`hst-critique`.** Assess the plan. Return actionable findings to `hst-plan` for revision. Repeat until approved.
+3. **Design approval.** Apply the approval gate below after critique passes.
+4. **`hst-dev`.** Once the design gate is satisfied, read the approved plan. Prepare the application environment, implement and verify under the shared [environment and command execution rules](../../AGENTS.md#environment-and-command-execution). For managed work, pass the adapter binding and ticket context again.
+5. **`hst-review`.** Assess the implementation.
+6. **`hst-resolve`.** Evaluate review findings. Return accepted findings to `hst-dev` for implementation. Repeat review until no actionable findings remain.
+7. **Final verification.** Inspect the final changes and run required automated tests and other relevant checks after review and resolution. Confirm any profile facts affected by the task are current, including changes recovered from an interrupted implementation. Return pending updates to `hst-dev`. Record test evidence for the final changes under the shared policy before recording successful verification.
+8. **Commit check.** Check the incremental commits against the complete task changes before cleanup. Confirm completed task changes are committed and the task commits are reachable from the final HEAD. Return any verified but uncommitted task changes to `hst-dev` under the shared [Git commit policy](../../AGENTS.md#git-commits) and recheck before cleanup.
+9. **`hst-cleanup`.** After successful execution, release eligible task-owned resources, report cleanup results, and remove the task directory.
 
 ## Rules
 
@@ -112,6 +121,7 @@ Store state and artifacts in the current project's `.harnester/tasks/<task-id>/`
 - Handle state read errors and invalid fields as described in the shared instructions.
 - Reconcile saved state with actual repository state before resuming.
 - Continue from the interrupted or next unfinished step.
+- Preserve historical `discover` entries. If a legacy task was interrupted at `discover`, use the preflight result and resume at planning. Preflight profile checks and repairs are not task steps.
 
 ### Persistence
 

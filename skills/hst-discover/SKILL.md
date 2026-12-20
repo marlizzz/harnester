@@ -9,22 +9,26 @@ Read shared `../../AGENTS.md` relative to this skill's physical directory for ro
 
 ## When to use
 
-Use when asked to discover a project's structure, stack, dependencies,
-infrastructure, and development commands, or to create or refresh its project
-profile.
+Use for an explicit discovery or refresh request, or to create, repair or
+refresh a missing, invalid or demonstrably outdated profile. Routine workflow
+preflight uses the shared [profile checks](../../AGENTS.md#project-profile).
 
 ## Preconditions
 
 Identify the project root and read applicable project instructions. Inspect an
 existing `.harnester/project.json` and working-tree changes before editing. If the root or
-an existing profile's ownership is ambiguous, ask before writing.
+an existing profile's ownership is ambiguous, ask before writing. Decline to
+write through a symlinked runtime directory or replace a symlinked profile.
 
 ## Workflow
 
-1. Inspect the repository structure, manifests and lockfiles, runtime version
-   files, configuration, scripts, documentation, CI, tests, and infrastructure
-   definitions. Exclude generated, vendored, and dependency directories unless
-   they provide necessary evidence.
+1. For a known change, inspect only the evidence needed to update the affected
+   fields, including related facts in other sections. For initial creation, an
+   invalid profile that cannot be repaired locally, or an explicit full refresh,
+   inspect the relevant repository structure, manifests and lockfiles, runtime
+   version files, configuration, scripts, documentation, CI, tests, and
+   infrastructure definitions. Exclude generated, vendored, and dependency
+   directories unless they provide necessary evidence.
 2. Identify languages, frameworks, package managers, services, relevant paths,
    and install, run, test, lint, format, and migration commands. Record versions
    only when supported by evidence; distinguish a declared constraint from an
@@ -32,12 +36,14 @@ an existing profile's ownership is ambiguous, ask before writing.
    configuration, and environment requirements only when supported by evidence.
 3. Ensure the project-local .harnester/ directory exists and is not a symlink.
    Generate or update `.harnester/project.json` under the project root using the schema below.
-   Preserve supported existing facts and unrelated extensions; update stale facts
-   when evidence is clear. Do not silently overwrite conflicting user changes.
+   Preserve supported existing facts and unrelated extensions. For a targeted
+   update leave unaffected fields intact, and remove entries that the evidence
+   shows no longer apply. Do not silently overwrite conflicting user changes.
    Omit unknown fields rather than guessing. Report conflicts, uncertainty, and
    evidence that could not be verified.
-4. Validate JSON syntax, field types, paths, and commands against the evidence.
-   Review the resulting diff. Commands are discovered, not automatically run;
+4. Validate the candidate's JSON syntax, field types, paths, and commands against
+   the evidence before replacing the profile atomically. Review the resulting
+   diff. Commands are discovered, not automatically run;
    execute a check only when safe and authorized, and report whether it ran.
 
 ## Profile format
