@@ -92,7 +92,7 @@ The plan must include:
 - Objective and scope.
 - Implementation Design (see below).
 - Implementation steps.
-- Commit Strategy (see below).
+- A `## Commit Strategy` section (see below).
 - Risks and assumptions, where applicable.
 
 ## Output Delivery
@@ -104,7 +104,7 @@ Save the complete plan to the task artifact and present a readable implementatio
 - New and modified components, classes, functions, and interfaces.
 - Significant risks, assumptions, and trade-offs.
 - Testing and verification strategy.
-- Proposed commit strategy.
+- The ordered Commit Strategy from the saved plan.
 
 The conversational output must be self-contained and sufficient for the user to assess the proposed design without opening files. A file path, completion notification, or generic summary does not satisfy this requirement. Report any unresolved blockers.
 
@@ -119,4 +119,6 @@ The conversational output must be self-contained and sufficient for the user to 
 
 ## Commit Strategy
 
-Apply the shared [Git commit policy](../../AGENTS.md#git-commits). Identify each proposed commit's purpose, scope, corresponding tests and ordering. Scale the detail to task complexity. A single proposed boundary is sufficient for a small cohesive change.
+Apply the shared [Git commit policy](../../AGENTS.md#git-commits). List proposed commits in execution order. For each commit, state its purpose, intended scope and corresponding tests where applicable. Scale the detail to task complexity. A single proposed boundary is sufficient for a small cohesive change.
+
+Include the same ordered list under `## Commit Strategy` in the saved plan and in the user-visible plan summary, whether displayed in the terminal or Codex Desktop. Keep each commit's purpose and scope visible in shortened summaries and when presenting the plan for approval.
