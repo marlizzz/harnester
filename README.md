@@ -58,6 +58,8 @@ $hst-workflow validate-import
 
 The first invocation presents tickets, source coverage, a dependency diagram, conflicts and execution waves for approval. The preferred strategy groups work by feature, identifies shared foundations, subdivides by operation where useful and orders by dependency. You can request another strategy or granularity independently.
 
+When specifications imply changes to project-wide architecture or engineering rules, decomposition presents the proposed edits to the target project's `AGENTS.md` for separate approval before drafting tickets. The current project instructions apply to every ticket and standalone task during planning, critique, development, and review.
+
 The remaining lines illustrate three separate ways to start execution. An empty invocation discovers unfinished backlogs, a backlog ID continues eligible tickets sequentially, and a ticket ID selects one ticket. The workflow resumes interrupted work and pauses at its existing design approval gate. A task description still starts an ordinary standalone workflow.
 
 The local adapter supports multiple named backlogs under `.harnester/backlogs/`. The directory for each backlog starts with this layout.

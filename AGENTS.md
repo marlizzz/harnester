@@ -14,6 +14,14 @@ Use only `.harnester/tasks/<task-id>/` in the current project for workflow state
 
 The local ticket adapter owns durable approved definitions, tickets and execution state in `.harnester/backlogs/<backlog-id>/`. Workflow cleanup only releases disposable task resources.
 
+## Project constraints
+
+The target root's `AGENTS.md` governs project-wide architecture, technology choices, dependency rules and engineering conventions. Apply its relevant rules to every task and ticket, together with applicable nested instructions. Keep target-specific decisions in the target instructions, shared Harnester policies here and observed project facts in the project profile.
+
+Read the current target `AGENTS.md` from disk during each planning, critique, development and review execution, including standalone runs and revisions. Ticket text, backlog snapshots and prior approvals do not waive inherited rules. If the file is absent, continue under the other applicable instructions. If it exists but cannot be read, report the path and block the affected work. Surface conflicts with requirements or nested instructions before proceeding with dependent work. Do not silently waive or rewrite project rules.
+
+For an architectural violation, cite the controlling instruction, the affected requirement, plan section or code location, the impact and a concrete correction or decision needed. Use the stage's existing findings or blocker reporting.
+
 ## Task state
 
 Use the shared schema as the reference for task-state fields and status values. Parse saved state as JSON and check the fields an operation relies on. If the file is unreadable or a required value is missing or invalid, stop the affected operation, report the file and problem, and preserve the saved state. Write updates atomically and preserve the existing file if writing fails.

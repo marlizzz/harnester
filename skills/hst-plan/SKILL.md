@@ -19,17 +19,16 @@ For a managed ticket, load the shared [adapter contract](../../backlog/README.md
 
 ## Workflow
 
-1. **Explore.** Read project instructions, relevant documentation, implementation, dependencies, and tests.
+1. **Explore.** Read the target root's current `AGENTS.md` under the shared [project constraints rules](../../AGENTS.md#project-constraints), applicable nested instructions, relevant documentation, implementation, dependencies, and tests.
 2. **Analyze.** Identify affected components, architectural implications, dependencies, risks, and edge cases.
 3. **Clarify.** Resolve ambiguities using repository evidence first. Ask the user only about material requirements, business rules, or decisions that cannot be inferred from existing context. Do not proceed with planning until blocking ambiguities are resolved.
 4. **Design.** Select the simplest suitable solution consistent with project architecture and requirements.
 5. **Plan.** Break implementation into actionable, ordered steps. Identify dependencies between steps and required verification.
-6. **Validate.** Ensure the plan covers all acceptance criteria, respects constraints, and is technically feasible.
+6. **Validate.** Ensure the plan covers all acceptance criteria and is technically feasible. Check proposed module placement, architectural boundaries, dependency direction, technology choices and conventions against project instructions. Revise violations and report any unresolved conflict as an actionable blocker with the controlling clause.
 7. **Save.** Write the plan to the designated Markdown file.
 
 ## Planning rules
 
-- Follow project architecture and conventions.
 - Apply KISS, DRY, and YAGNI.
 - Use design patterns only where justified.
 - Avoid speculative changes and premature abstractions.

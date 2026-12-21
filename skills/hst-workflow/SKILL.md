@@ -28,7 +28,9 @@ On restart a claimed attempt can initialize its reserved execution ID if absent.
 
 ## Preflight
 
-Before creating or resuming task state, resolve both roots and read `hst-init`.
+Before creating or resuming task state, resolve both roots and read the target
+root's `AGENTS.md` under the shared [project constraints rules](../../AGENTS.md#project-constraints).
+Read `hst-init`.
 Check its prerequisites, including installed files, settings, instruction
 references, runtime directory, and Git exclusions where applicable. Invoke
 `hst-init` if setup is incomplete.
@@ -42,6 +44,17 @@ Otherwise invoke `hst-discover` only for the shared refresh triggers and revalid
 after discovery. Stop if setup or profile validation remains blocked.
 Use this preflight for prose tasks, backlog tickets and resumed execution. An
 attempt already in cleanup or verified by the adapter continues cleanup only.
+
+Pass the target root and its project instruction path to every stage, including
+revision and resolution rounds. Use the current file and applicable nested
+instructions alongside the task artifacts and ticket context. Refresh
+instructions after init, on resume and before each execution stage. Apply
+current project rules during final verification as well.
+
+If current instructions make a prior plan noncompliant, surface the conflict
+and return the affected design through the existing plan, critique and design
+approval steps before continuing the affected implementation. Reconcile
+completed work and commits on resume before determining what needs revision.
 
 ## Steps
 

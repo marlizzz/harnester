@@ -133,12 +133,15 @@ class BacklogTests(unittest.TestCase):
 
     def test_adapter_settings_context_and_read_only_validation(self):
         definition = self.definition
+        project_reference = "AGENTS.md § Dependency rules"
         definition["shared"] = {"requirements": ["Keep records for 30 days."],
-                                "constraints": ["Offline operation."], "sources": ["spec.md § Records"]}
+                                "constraints": ["Offline operation."], "sources": ["spec.md § Records"],
+                                "engineering_instructions": [project_reference]}
         definition["tickets"][0]["relevant_files"] = ["ui.py"]
         settings = {"workflow": {"max_plan_revisions": 1}, "tickets": {"adapter": "local"}}
         review = self.cli("validate", data=definition, settings=settings)
         self.assertIn("Keep records for 30 days.", review["backlog_markdown"])
+        self.assertIn(project_reference, review["backlog_markdown"])
         self.assertFalse(self.store.home.exists())
         key = definition["id"]
         result = self.cli("publish", "--approved", review["digest"], data=definition, settings=settings)
@@ -155,6 +158,7 @@ class BacklogTests(unittest.TestCase):
         self.assertEqual(context["state"]["status"], "pending")
         self.assertEqual(context["ticket_markdown"], Path(result["tickets"]["display"]).read_text())
         self.assertIn("- ui.py", context["ticket_markdown"])
+        self.assertNotIn(project_reference, context["ticket_markdown"])
         self.assertIn("tickets.adapter", self.cli("context", key, "display", success=False,
                                                   settings={"tickets": {"adapter": "unconfigured"}}))
         for malformed in ({"tickets": None}, {"tickets": {"adapter": True}}):

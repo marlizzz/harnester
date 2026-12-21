@@ -17,7 +17,7 @@ Establish the task scope, acceptance criteria, project instructions, and changes
 
 ## Workflow
 
-1. **Explore.** Read relevant requirements, project instructions, implementation, tests, and affected components.
+1. **Explore.** Read the target root's current `AGENTS.md` under the shared [project constraints rules](../../AGENTS.md#project-constraints), applicable nested instructions, relevant requirements, implementation, tests, and affected components.
 2. **Inspect.** Review the complete task or ticket diff, including new files, and each individual task commit. Identify the task's base and commits from the execution evidence and Git history. Trace affected behavior and dependencies where necessary.
 3. **Verify.** Confirm relevant required automated tests passed on the changes under review. Run them when passing evidence is missing, stale or inconclusive. Run static checks as needed to confirm findings. Apply the review boundary in the shared [environment and command execution rules](../../AGENTS.md#environment-and-command-execution) when preparing to run checks.
 4. **Report.** Produce prioritized, evidence-based, actionable findings.
@@ -25,7 +25,7 @@ Establish the task scope, acceptance criteria, project instructions, and changes
 ## Review criteria
 
 - **Correctness:** logic, requirements, acceptance criteria, and regressions.
-- **Architecture:** boundaries, responsibilities, dependencies, and project conventions.
+- **Architecture.** Check the changes against required boundaries, dependency direction, module organization, technology choices and engineering conventions. Report violations as actionable findings and cite the applicable project instruction.
 - **Code quality:** Clean Code, KISS, DRY, YAGNI, and appropriate design patterns.
 - **Readability:** naming, clear control flow, unnecessary abstractions, indirection, and method extraction.
 - **Reliability:** error handling, edge cases, concurrency, and resource management.

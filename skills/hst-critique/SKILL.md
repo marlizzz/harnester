@@ -17,7 +17,7 @@ Establish the task scope, acceptance criteria, project context, and proposed pla
 
 ## Workflow
 
-1. **Explore.** Read the plan, requirements, project instructions, and relevant implementation.
+1. **Explore.** Read the target root's current `AGENTS.md` under the shared [project constraints rules](../../AGENTS.md#project-constraints), applicable nested instructions, the plan, requirements, and relevant implementation.
 2. **Assess.** Evaluate the plan against the critique criteria. Validate assumptions and technical decisions against repository evidence.
 3. **Challenge.** Identify overlooked requirements, incorrect assumptions, unnecessary complexity, risks, and viable simpler alternatives.
 4. **Report.** Produce prioritized, evidence-based, actionable findings.
@@ -30,7 +30,8 @@ Validate the plan against the task requirements and actual codebase. Assess:
 - Technical feasibility and correctness.
 - Accuracy of repository references and assumptions.
 - Completeness of affected files, components, and interfaces.
-- Architectural consistency and reuse of existing functionality.
+- Compliance with project instructions on architectural boundaries, dependency direction, module organization, technology choices and engineering conventions. Check proposed changes even when the ticket or plan omits the governing rule. Report violations as actionable findings and cite the applicable clause.
+- Reuse of existing functionality.
 - Unnecessary complexity, abstractions, and scope expansion.
 - Unjustified architectural additions, scope deviations, and decisions requiring user approval.
 - Whether the plan is sufficiently structured, readable, and specific for human review and implementation.
