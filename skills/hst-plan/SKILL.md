@@ -132,15 +132,41 @@ Align scenarios and checks with the ordered implementation steps and Commit Stra
 
 ## Commit Strategy
 
-Apply the shared [Git commit policy](../../AGENTS.md#git-commits). Turn the Decompose stage's logical changes into proposed commits in execution order.
+Apply the shared [Git commit policy](../../AGENTS.md#git-commits). Use the outcomes identified in the Decompose stage to plan a sequence of atomic commits.
 
-For each proposed commit, specify:
+### Choose boundaries by outcome
 
-- A concise proposed commit message.
-- The scope of the change and its intended outcome.
-- The affected files, including any test files added or updated.
-- The tests included in that commit and the commands or other checks that verify the change at that point in the sequence. Identify the applicable checks when automated tests do not apply.
+1. **Name the outcome.** Describe what a reviewer should be able to understand, verify, and revert as a unit. Give each candidate a single primary purpose, such as delivering a complete capability, fixing a defect, or making a behavior-preserving refactor. Identify the functional responsibility and implementation intent of each edit that contributes to that outcome.
+2. **Check which operations belong together.** Separate capabilities that deliver distinct, independently meaningful outcomes. Group complementary operations when they complete the same capability or enforce the same contract. Pinning and unpinning complete one reversible operation on note state, while archiving changes a separate aspect of the note's lifecycle. Shared files, similar implementation patterns, common architectural layers, and membership in the same ticket are insufficient grounds for grouping independent changes.
+3. **Order prerequisites and walk the intermediate states.** For each proposed split, ask what breaks if the later commit is absent. Put a prerequisite first if it leaves a consistent, buildable, and testable repository on its own. If a split would leave an incomplete contract, a broken build, or behavior that cannot be verified, try a compatible sequence or group the coupled changes and record the concrete reason. A single capability may require changes across persistence, services, the API, and the UI to work through its normal entry point. Keep those changes together when they collectively deliver that outcome and have no meaningful intermediate boundary.
+4. **Review the sequence.** Check each commit against only its prerequisites and its own contents. Confirm the repository remains consistent, buildable, and testable at that point, and identify the commands or other checks that demonstrate it. Look for independent changes that can be reviewed and reverted separately, accounting for later commits that depend on them. Recombine fragments that have no distinct purpose or leave an incomplete intermediate state. Let the outcomes and dependencies determine the commit count.
 
-Before selecting a single commit, explicitly evaluate alternative boundaries and summarize the result in the strategy. If the commit combines multiple meaningful responsibilities, name them and explain concretely which intermediate state would be inconsistent, broken, or unverifiable under the proposed split. If the design contains one cohesive change, explain briefly why the candidate boundaries do not yield separate logical outcomes.
+### Place supporting changes
 
-Include the same ordered list and any single-commit justification under `## Commit Strategy` in the saved plan and in the user-visible plan summary, whether displayed in the terminal or Codex Desktop. Keep the required per-commit details visible when shortening the summary or presenting the plan for approval.
+- Give preparatory refactoring its own commit when it has a clear behavior-preserving purpose and can be verified before the functional changes. Keep implementation-local restructuring with the change it supports when a separate step adds no meaningful outcome.
+- Separate infrastructure or configuration changes when they provide a verifiable prerequisite or an independent operational outcome. Include a migration or configuration change with the capability when the two must land together to keep the repository consistent.
+- Include documentation needed to describe the behavior or contract introduced by a commit. Use a separate commit for independently useful documentation that stays accurate at its place in the sequence.
+- Include tests that verify changed behavior in the same commit as the implementation. Red and Green are verification steps within that commit. An independent test commit is appropriate for coverage of existing behavior, standalone test infrastructure, or supplemental scenarios spanning multiple capabilities that already have their required coverage.
+
+### Example decomposition
+
+| Proposed commit | Why this boundary works |
+| --- | --- |
+| `refactor: extract shared note action handlers` | Establishes a behavior-preserving prerequisite that the existing suite can verify before any note behavior changes. |
+| `feat: implement note pinning and unpinning` | Delivers both directions of the pin state transition through the normal entry points, with the tests needed to verify them. |
+| `feat: implement note archiving and unarchiving` | Delivers a separate lifecycle capability with its own state transitions and tests. |
+| `feat: implement note deletion` | Delivers a distinct lifecycle outcome that can be verified independently of pinning and archiving. |
+| `test: add E2E coverage for note lifecycle` | Adds a supplemental scenario across completed capabilities after each has its required behavior tests. |
+
+The preparatory refactor and supplemental E2E commit are illustrative. Include either when it has a distinct purpose supported by the design and test strategy.
+
+- **Too broad.** `feat: implement note actions` bundles pinning, archiving, and deletion because they share handlers and a ticket. Each capability has a distinct outcome and can land with its own verification.
+- **Too fragmented.** Separate commits for the pin field, endpoint, UI control, and behavior tests can leave a partly wired capability whose normal user flow works only at the end. When those edits have no independent purpose, group them into the complete pinning and unpinning change.
+
+### Record the strategy
+
+List the proposed commits in execution order. For each commit, provide its proposed message, scope and intended outcome, affected files (including added or updated test files), tests included, and the commands or other checks that verify that revision. Identify applicable checks when automated tests do not apply.
+
+If the sequence has one commit, summarize the alternative boundaries you evaluated. Explain why they yield one cohesive outcome or, if the commit combines distinct responsibilities, name those responsibilities and describe the specific inconsistent, broken, or unverifiable intermediate state that a split would create.
+
+Present the same ordered list, per-commit details, and any single-commit justification under `## Commit Strategy` in the saved plan and the user-visible plan summary, including shortened summaries and approval presentations in the terminal or Codex Desktop.
