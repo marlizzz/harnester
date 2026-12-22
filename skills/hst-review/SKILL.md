@@ -17,7 +17,7 @@ Establish the task scope, acceptance criteria, project instructions, and changes
 
 ## Workflow
 
-1. **Explore.** Read the target root's current `AGENTS.md` under the shared [project constraints rules](../../AGENTS.md#project-constraints), applicable nested instructions, relevant requirements, implementation, tests, and affected components.
+1. **Explore.** Read the target root's current `AGENTS.md` under the shared [project constraints rules](../../AGENTS.md#project-constraints), applicable nested instructions, original requirements and acceptance criteria, the approved plan if available, and development execution evidence. Review test changes alongside the implementation diff.
 2. **Inspect.** Review the complete task or ticket diff, including new files, and each individual task commit. Identify the task's base and commits from the execution evidence and Git history. Trace affected behavior and dependencies where necessary.
 3. **Verify.** Confirm relevant required automated tests passed on the changes under review. Run them when passing evidence is missing, stale or inconclusive. Run static checks as needed to confirm findings. Apply the review boundary in the shared [environment and command execution rules](../../AGENTS.md#environment-and-command-execution) when preparing to run checks.
 4. **Report.** Produce prioritized, evidence-based, actionable findings.
@@ -31,10 +31,18 @@ Establish the task scope, acceptance criteria, project instructions, and changes
 - **Reliability:** error handling, edge cases, concurrency, and resource management.
 - **Security:** authorization, input validation, vulnerabilities, and sensitive data exposure.
 - **Performance:** inefficient algorithms, redundant operations, queries, and resource usage.
-- **Testing:** assess compliance with the shared [automated testing policy](../../AGENTS.md#automated-testing). Identify missing tests for changed behavior, edge cases and failure modes. Check assertions for meaning and correctness, assess maintainability and isolation, and flag excessive mocking, implementation coupling or unjustified weakening of tests.
+- **Testing:** assess test quality and evidence under the criteria below.
 - **Compatibility:** breaking changes, contracts, and backward compatibility.
 - **Scope:** unrelated changes, unnecessary dependencies, and refactoring.
 - **Commits:** apply the shared [Git commit policy](../../AGENTS.md#git-commits). Check each commit for cohesion, atomicity, scope, corresponding tests and a descriptive subject. Flag unrelated changes, unjustified fragmentation and intermediate commits that break the build or tests without a documented technical reason.
+
+## Test quality and evidence
+
+Apply the shared [automated testing policy](../../AGENTS.md#automated-testing). Independently trace acceptance criteria and failure modes to tests. Check that the expected outcomes follow from the requirements, assertions are specific enough to detect relevant incorrect behavior, and mocks exercise the behavior at the intended boundary. Check for incidental implementation coupling and weakened regression coverage.
+
+Check that Red and Green evidence is credible and matches the scenarios and changes, TDD exceptions are technically justified, and each logical commit contains its corresponding tests. Report evidence gaps explicitly. Passing checks do not override substantive correctness or coverage findings.
+
+Where useful and proportionate, run targeted tests independently or check that a test fails against a known incorrect behavior. Use a disposable copy for any temporary verification edits, restore or remove those edits after the check, and keep them out of the implementation and commits. Report what the check establishes and any limits.
 
 ## Review rules
 

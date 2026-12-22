@@ -58,12 +58,12 @@ completed work and commits on resume before determining what needs revision.
 
 ## Steps
 
-1. **`hst-plan`.** Produce and save an implementation plan using the project profile from preflight. For managed work, pass the adapter binding and ticket context.
-2. **`hst-critique`.** Assess the plan. Return actionable findings to `hst-plan` for revision. Repeat until approved.
+1. **`hst-plan`.** Produce and save an implementation plan using the project profile from preflight. Map the original acceptance criteria to planned scenarios. For managed work, pass the adapter binding and ticket context.
+2. **`hst-critique`.** Pass the original requirements and acceptance criteria with the plan for independent assessment of the design and testing strategy. Return actionable findings to `hst-plan` for revision. Repeat until approved.
 3. **Design approval.** Apply the approval gate below after critique passes.
-4. **`hst-dev`.** Once the design gate is satisfied, read the approved plan. Prepare the application environment, implement and verify under the shared [environment and command execution rules](../../AGENTS.md#environment-and-command-execution). For managed work, pass the adapter binding and ticket context again.
-5. **`hst-review`.** Assess the implementation.
-6. **`hst-resolve`.** Evaluate review findings. Return accepted findings to `hst-dev` for implementation. Repeat review until no actionable findings remain.
+4. **`hst-dev`.** Once the design gate is satisfied, follow the approved plan and testing strategy. Prepare the application environment, implement and verify under the shared [environment and command execution rules](../../AGENTS.md#environment-and-command-execution). Save the development report as `dev.md` and register it in `artifacts.dev`. For managed work, pass the adapter binding and ticket context again.
+5. **`hst-review`.** Pass the original requirements, acceptance criteria, approved plan, implementation and test changes, and development report for independent assessment.
+6. **`hst-resolve`.** Evaluate review findings, including test quality findings. Return accepted findings to `hst-dev` for implementation. Preserve the new verification evidence in the development report and review history. Repeat review until no actionable findings remain.
 7. **Final verification.** Inspect the final changes and run required automated tests and other relevant checks after review and resolution. Confirm any profile facts affected by the task are current, including changes recovered from an interrupted implementation. Return pending updates to `hst-dev`. Record test evidence for the final changes under the shared policy before recording successful verification.
 8. **Commit check.** Check the incremental commits against the complete task changes before cleanup. Confirm completed task changes are committed and the task commits are reachable from the final HEAD. Return any verified but uncommitted task changes to `hst-dev` under the shared [Git commit policy](../../AGENTS.md#git-commits) and recheck before cleanup.
 9. **`hst-cleanup`.** After successful execution, release eligible task-owned resources, report cleanup results, and remove the task directory.
@@ -105,7 +105,7 @@ Present skill outputs in the conversation as each stage completes, independently
 
 - Plan: the complete implementation plan.
 - Critique: verdict, findings count by severity, individual findings, recommendations, and assessment limitations.
-- Dev: implementation summary, setup and execution results, commits created in the round, and remaining blockers.
+- Dev: implementation summary, setup and execution results including testing evidence and exceptions, commits created in the round, and remaining blockers.
 - Review: verdict, findings count by severity, individual findings, code references, and verification limitations.
 - Resolve: accepted and rejected findings with justification.
 - Cleanup: released resources and removed artifacts.
@@ -143,7 +143,8 @@ Store state and artifacts in the current project's `.harnester/tasks/<task-id>/`
 - Register artifacts immediately after creation.
 - Register resource allocation intent before creation.
 - Update resource status after allocation or release.
-- Record blockers and failures in `workflow.blockers`, including missing required tests and failed or unexecuted required verification. Clear each testing blocker only when evidence shows it has been resolved.
+- Record blockers and failures in `workflow.blockers`, including unresolved material testing deficiencies, missing required tests and failed or unexecuted required verification. Clear each testing blocker only when evidence shows it has been resolved.
+- On resume, reconcile historical verification from available artifacts and Git. Older task states may have no registered development report. Record evidence gaps and recover verification where feasible. A final passing run cannot substitute for an unobserved Red result.
 - Update `updated_at` on every write.
 - Write state atomically as described in the shared instructions.
 - Preserve state on interruption, failure, or while awaiting approval.

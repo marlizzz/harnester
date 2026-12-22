@@ -138,6 +138,10 @@
           "description": "Plan assessment and finding history maintained across critique rounds.",
           "const": "critique.md"
         },
+        "dev": {
+          "description": "Development report with verification evidence and exceptions across implementation rounds.",
+          "const": "dev.md"
+        },
         "review": {
           "description": "Implementation review and finding resolution history maintained across review rounds.",
           "const": "review.md"
