@@ -23,9 +23,14 @@ For a managed ticket, load the shared [adapter contract](../../backlog/README.md
 2. **Analyze.** Identify affected components, architectural implications, dependencies, risks, and edge cases.
 3. **Clarify.** Resolve ambiguities using repository evidence first. Ask the user only about material requirements, business rules, or decisions that cannot be inferred from existing context. Do not proceed with planning until blocking ambiguities are resolved.
 4. **Design.** Select the simplest suitable solution consistent with project architecture and requirements.
-5. **Plan.** Break implementation into actionable, ordered steps. Identify dependencies between steps and required verification.
-6. **Validate.** Ensure the plan covers all acceptance criteria and is technically feasible. Check proposed module placement, architectural boundaries, dependency direction, technology choices and conventions against project instructions. Revise violations and report any unresolved conflict as an actionable blocker with the controlling clause.
-7. **Save.** Write the plan to the designated Markdown file.
+5. **Decompose.** Break the design into independently meaningful logical changes. Evaluate candidate boundaries across domain behavior, persistence, database migrations, application services, API contracts, UI behavior, infrastructure, and configuration wherever relevant. Use these areas to find candidates and group by cohesive outcomes. Identify dependencies, order the changes accordingly, and identify the tests and verification required for each change.
+6. **Plan.** Use the decomposition to write actionable, ordered implementation steps and the Commit Strategy. Identify dependencies between steps and required verification.
+7. **Validate.** Ensure the plan covers all acceptance criteria and is technically feasible. Check proposed module placement, architectural boundaries, dependency direction, technology choices and conventions against project instructions. Revise violations and report any unresolved conflict as an actionable blocker with the controlling clause. Review commit granularity in a separate pass:
+   - Verify that each commit is cohesive and look for independently meaningful changes that can be split out.
+   - Walk through the sequence and verify that each intermediate state is consistent, buildable, and testable using only the preceding commits and the commit under review.
+   - Check that the implementation steps, affected files, tests, and commit boundaries align. If the strategy proposes one commit, check the alternatives and rationale against the shared Git commit policy.
+   - If a check fails, revise the Commit Strategy and any affected plan sections, then repeat the review before saving or presenting the plan.
+8. **Save.** Write the plan to the designated Markdown file.
 
 ## Planning rules
 
@@ -80,6 +85,7 @@ Apply these formatting rules to both the saved plan and its presentation in the 
 - All acceptance criteria are addressed.
 - Implementation steps are actionable and ordered.
 - Dependencies, risks, and verification are identified.
+- The separate commit-granularity review passes. Each commit is cohesive, independently meaningful changes are split wherever feasible, intermediate states are consistent, buildable, and testable, and the steps, files, tests, and boundaries align.
 - Material assumptions are documented.
 - The plan is saved.
 - A self-contained implementation design is presented in the conversation.
@@ -118,15 +124,15 @@ The conversational output must be self-contained and sufficient for the user to 
 
 ## Commit Strategy
 
-Apply the shared [Git commit policy](../../AGENTS.md#git-commits). Identify each cohesive logical change that can be implemented and verified with only the preceding commits in place. Propose a separate commit for each such change and list the commits in execution order. Apply these boundaries even when the ticket delivers a single feature.
+Apply the shared [Git commit policy](../../AGENTS.md#git-commits). Turn the Decompose stage's logical changes into proposed commits in execution order.
 
 For each proposed commit, specify:
 
 - A concise proposed commit message.
 - The scope of the change and its intended outcome.
 - The affected files, including any test files added or updated.
-- The tests that verify the change at that point in the sequence. Identify the applicable checks when automated tests do not apply.
+- The tests included in that commit and the commands or other checks that verify the change at that point in the sequence. Identify the applicable checks when automated tests do not apply.
 
-A single commit is sufficient for one cohesive logical change. If the task contains multiple independently verifiable responsibilities and the plan proposes one commit, give an explicit technical justification. Name the responsibilities and explain the coupling or constraint that makes separate commits impractical while keeping each intermediate state consistent, buildable, and testable.
+Before selecting a single commit, explicitly evaluate alternative boundaries and summarize the result in the strategy. If the commit combines multiple meaningful responsibilities, name them and explain concretely which intermediate state would be inconsistent, broken, or unverifiable under the proposed split. If the design contains one cohesive change, explain briefly why the candidate boundaries do not yield separate logical outcomes.
 
 Include the same ordered list and any single-commit justification under `## Commit Strategy` in the saved plan and in the user-visible plan summary, whether displayed in the terminal or Codex Desktop. Keep the required per-commit details visible when shortening the summary or presenting the plan for approval.
