@@ -152,20 +152,20 @@ Apply the shared [Git commit policy](../../AGENTS.md#git-commits). Use the outco
 
 | Proposed commit | Why this boundary works |
 | --- | --- |
-| `refactor: extract shared note action handlers` | Establishes a behavior-preserving prerequisite that the existing suite can verify before any note behavior changes. |
-| `feat: implement note pinning and unpinning` | Delivers both directions of the pin state transition through the normal entry points, with the tests needed to verify them. |
-| `feat: implement note archiving and unarchiving` | Delivers a separate lifecycle capability with its own state transitions and tests. |
-| `feat: implement note deletion` | Delivers a distinct lifecycle outcome that can be verified independently of pinning and archiving. |
-| `test: add E2E coverage for note lifecycle` | Adds a supplemental scenario across completed capabilities after each has its required behavior tests. |
+| `Extract shared note action handlers` | Establishes a behavior-preserving prerequisite that the existing suite can verify before any note behavior changes. |
+| `Implement note pinning and unpinning` | Delivers both directions of the pin state transition through the normal entry points, with the tests needed to verify them. |
+| `Implement note archiving and unarchiving` | Delivers a separate lifecycle capability with its own state transitions and tests. |
+| `Implement note deletion` | Delivers a distinct lifecycle outcome that can be verified independently of pinning and archiving. |
+| `Add E2E coverage for note lifecycle` | Adds a supplemental scenario across completed capabilities after each has its required behavior tests. |
 
 The preparatory refactor and supplemental E2E commit are illustrative. Include either when it has a distinct purpose supported by the design and test strategy.
 
-- **Too broad.** `feat: implement note actions` bundles pinning, archiving, and deletion because they share handlers and a ticket. Each capability has a distinct outcome and can land with its own verification.
+- **Too broad.** `Implement note actions` bundles pinning, archiving, and deletion because they share handlers and a ticket. Each capability has a distinct outcome and can land with its own verification.
 - **Too fragmented.** Separate commits for the pin field, endpoint, UI control, and behavior tests can leave a partly wired capability whose normal user flow works only at the end. When those edits have no independent purpose, group them into the complete pinning and unpinning change.
 
 ### Record the strategy
 
-List the proposed commits in execution order. For each commit, provide its proposed message, scope and intended outcome, affected files (including added or updated test files), tests included, and the commands or other checks that verify that revision. Identify applicable checks when automated tests do not apply.
+List the proposed commits in execution order. Write concise, descriptive commit messages without Conventional Commits prefixes. For each commit, provide its proposed message, scope and intended outcome, affected files (including added or updated test files), tests included, and the commands or other checks that verify that revision. Identify applicable checks when automated tests do not apply.
 
 If the sequence has one commit, summarize the alternative boundaries you evaluated. Explain why they yield one cohesive outcome or, if the commit combines distinct responsibilities, name those responsibilities and describe the specific inconsistent, broken, or unverifiable intermediate state that a split would create.
 
