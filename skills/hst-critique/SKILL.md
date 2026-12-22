@@ -37,11 +37,17 @@ Validate the plan against the task requirements and actual codebase. Assess:
 - Whether the plan is sufficiently structured, readable, and specific for human review and implementation.
 - Dependencies, integration points, and implementation sequencing.
 - Regression, reliability, compatibility, security, and performance risks.
-- Compliance with the shared [automated testing policy](../../AGENTS.md#automated-testing). Check that planned tests cover changed behavior and regressions, that scenarios and commands are actionable, and that necessary infrastructure or technically justified manual substitutions are accounted for.
+- Test strategy adequacy under the shared [automated testing policy](../../AGENTS.md#automated-testing) and the criteria below.
 - Whether the Commit Strategy proposes cohesive, verifiable changes in a workable order under the shared [Git commit policy](../../AGENTS.md#git-commits).
 - Implementation readiness: another agent can execute without significant redesign.
 
 Challenge assumptions and technical decisions with repository evidence. A plan that only restates requirements does not merit approval.
+
+## Testing strategy assessment
+
+Assess the test design independently of the implementation design. Trace the original requirements and acceptance criteria to the planned scenarios. Check expected outcomes for independent support and identify unverified requirements, missing behaviors, boundaries, failure modes and regression cases.
+
+Check for unnecessary implementation coupling, excessive mocking, unsuitable test types and missing prerequisites or actionable commands. Check Red coverage, technical justifications for TDD exceptions or manual substitutes, and verification of each logical commit. Report deficiencies through the existing findings and severity scale. Require material deficiencies to be corrected and reassessed through the plan revision loop before approval.
 
 ## Rules
 

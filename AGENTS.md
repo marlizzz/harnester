@@ -76,9 +76,13 @@ Planning and discovery may inspect prerequisites and identify commands within th
 
 ## Automated testing
 
-Cover new and changed backend and frontend behavior with automated tests. Include a regression test for each bug fix that would catch the original failure. Follow the target project's test conventions and tooling. Prefer unit tests for isolated business logic, state management, validation and transformations. Use component, integration and end-to-end tests where their scope matches the behavior and risk.
+Derive test scenarios and expected outcomes from requirements, acceptance criteria, business rules and documented contracts. Cover new and changed observable behavior with automated tests. Follow the target project's test conventions and tooling. Prefer unit tests for isolated business logic, state management, validation and transformations. Use component, integration, contract and end-to-end tests where their scope matches the behavior and risk.
 
-Choose coverage proportional to complexity and risk. Test observable outcomes with meaningful assertions and cover relevant edge cases and failure modes. Avoid redundant tests and arbitrary coverage targets. Keep tests deterministic and maintainable.
+Choose coverage proportional to complexity and risk. Use meaningful assertions for observable outcomes, invariants, boundary conditions, failure modes and relevant state transitions. Avoid mirroring implementation logic, asserting incidental internal details, redundant tests and arbitrary coverage targets. Keep tests deterministic and maintainable.
+
+Use test-driven development (TDD) for new or modified observable behavior and bug fixes wherever technically applicable. Follow **Red → Green → Refactor**. Verify an expected behavioral failure before implementing the change. For a bug fix, first reproduce the reported defect with a regression test. Make the tests pass, then rerun them after any refactoring. Document a technical justification when a meaningful failing test cannot reasonably be introduced, such as for documentation, formatting, behavior-preserving refactoring or some configuration changes. Existing verification still applies.
+
+Never weaken assertions, change expected outcomes, skip tests or introduce excessive mocking merely to make an implementation pass. Explicitly justify updates to existing tests against an approved requirement or contract change when the expected behavior changes. Passing tests alone do not establish correctness or adequate coverage.
 
 Use manual checks to supplement automation. Substitute manual verification for a specific behavior only with an explicit technical justification explaining why suitable automation is impractical. Document the manual check, its result and any remaining gap. When test infrastructure is missing, plan the necessary support.
 
@@ -87,6 +91,8 @@ Before reporting success, verify that required tests exist and pass on the final
 ## Git commits
 
 Make each commit one cohesive logical change. Prefer incremental changes that can be verified with only their prerequisite commits in place. Feature or ticket scope and dependencies alone do not justify grouping distinct responsibilities. Combine them only when separating them would leave an inconsistent, broken, or unverifiable intermediate state. Document the concrete technical reason. Avoid artificial fragmentation and commit-count targets. Include the automated tests for changed behavior in the same commit as the behavior they verify. Follow project Git conventions and write concise, descriptive commit messages.
+
+Red and Green are verification steps within a logical change. TDD requires no separate Red or Green commits.
 
 Commit each logical change after verifying it. Check the proposed contents against the preceding commits without relying on pending changes. Leave each commit consistent, buildable and testable wherever technically feasible. Document any technical constraint that prevents this. Inspect the staged diff and include only task-owned changes. Preserve unrelated work, including existing staged changes. Keep secrets and temporary artifacts out of commits, and respect Git hooks.
 

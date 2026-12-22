@@ -97,6 +97,7 @@ The plan must include:
 - Objective and scope.
 - Implementation Design (see below).
 - Implementation steps.
+- Testing and verification strategy (see below).
 - A `## Commit Strategy` section (see below).
 - Risks and assumptions, where applicable.
 
@@ -119,8 +120,15 @@ The conversational output must be self-contained and sufficient for the user to 
 - Describe the proposed changes, how they interact, and existing functionality to reuse.
 - Describe relevant data flow, interfaces, and dependencies.
 - Justify significant technical decisions and trade-offs.
-- Apply the shared [automated testing policy](../../AGENTS.md#automated-testing). Map changed behavior and acceptance criteria to required automated tests. Identify test types, files to add or update, expected outcomes, relevant edge cases and failure modes, and verification commands. Plan the minimum necessary testing infrastructure when it is missing. Document any technically justified manual substitution.
 - Give another agent enough detail to implement the plan without repeating the design process.
+
+## Testing and verification strategy
+
+Apply the shared [automated testing policy](../../AGENTS.md#automated-testing). Before implementation, map each changed behavior to its requirement and acceptance criterion and to concrete test scenarios. Describe inputs or preconditions, expected observable outcomes and relevant state transitions or invariants independently of the proposed design. Include positive, negative, boundary and regression cases where applicable.
+
+Select suitable test types, files, fixtures and verification commands. Identify which scenarios must demonstrate Red before implementation and explain any TDD exception. Plan the minimum necessary testing infrastructure. Identify requirements that automation cannot meaningfully verify and justify any manual substitute, including what it can establish.
+
+Align scenarios and checks with the ordered implementation steps and Commit Strategy. Pair each logical change with its corresponding tests and verification. Include the strategy in the saved plan and user-visible presentation.
 
 ## Commit Strategy
 

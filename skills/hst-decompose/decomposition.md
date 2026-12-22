@@ -22,6 +22,7 @@ Honor the user's strategy and granularity choices. Default to hybrid feature-bas
 
 - Check ticket scope and proposed responsibilities against the current project instructions. When project-wide rules apply, reference `AGENTS.md` and its relevant sections in the existing shared `engineering_instructions`. Keep that reference in place of repeating the rule across tickets.
 - Inspect every ticket for multiple independently verifiable responsibilities. In Standard granularity, split each such ticket or record a concrete technical justification for retaining it. Check traceability in both directions, remove overlaps and fill scope gaps.
+- Check the acceptance criteria against the [ticket contract](ticket-contract.md) before validation. Confirm an independent planner can derive verification from the approved outcomes and that any limits to automated verification are explained.
 - Check for conflicting ownership of shared models, contracts, interfaces and infrastructure. Find missing or unnecessary contract, implementation and integration edges, check for cycles, and verify that each ticket can be implemented and accepted with its declared prerequisites.
 - Find components verified only with test doubles, unassigned wiring or composition, and late waves carrying deferred integration work. Confirm every real connection has an owner and an acceptance check. Move integration earlier wherever prerequisites allow without blocking independent development. Surface material risks and unresolved decisions.
 
