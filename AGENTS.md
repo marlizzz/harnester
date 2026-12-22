@@ -86,7 +86,7 @@ Before reporting success, verify that required tests exist and pass on the final
 
 ## Git commits
 
-Make each commit one cohesive logical change. A small ticket may fit in one commit. Split larger tickets at meaningful boundaries and avoid artificial fragmentation or commit-count targets. Include the automated tests for changed behavior in the same commit as the behavior they verify. Follow project Git conventions and write concise, descriptive commit messages.
+Make each commit one cohesive logical change. Prefer incremental changes that can be verified with only their prerequisite commits in place. Feature or ticket scope and dependencies alone do not justify grouping distinct responsibilities. Combine them only when separating them would leave an inconsistent, broken, or unverifiable intermediate state. Document the concrete technical reason. Avoid artificial fragmentation and commit-count targets. Include the automated tests for changed behavior in the same commit as the behavior they verify. Follow project Git conventions and write concise, descriptive commit messages.
 
 Commit each logical change after verifying it. Check the proposed contents against the preceding commits without relying on pending changes. Leave each commit consistent, buildable and testable wherever technically feasible. Document any technical constraint that prevents this. Inspect the staged diff and include only task-owned changes. Preserve unrelated work, including existing staged changes. Keep secrets and temporary artifacts out of commits, and respect Git hooks.
 
