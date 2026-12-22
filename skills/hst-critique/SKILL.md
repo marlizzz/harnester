@@ -83,3 +83,23 @@ Severity definitions:
 - **Low:** minor improvement with limited impact.
 
 Keep stable IDs across iterations. Preserve earlier findings and append their resolution status and rationale. Keep resolved findings in the history and out of current actionable counts.
+
+## Commit Strategy Assessment
+
+Independently derive candidate commit boundaries from the task requirements, proposed design, and repository evidence before evaluating the planner's Commit Strategy.
+
+Do not merely validate the planner's proposed grouping or accept its justification at face value.
+
+- Identify independently meaningful logical changes.
+- Construct a viable alternative commit sequence where finer granularity appears possible.
+- Evaluate whether each alternative commit would leave the repository consistent, buildable, and testable.
+- Distinguish sequential dependencies from technical constraints that genuinely require changes to be committed together.
+- Compare the independently derived decomposition against the proposed Commit Strategy.
+- Report unnecessary grouping of independently verifiable changes as an actionable finding.
+- When reporting insufficient granularity, provide a concrete alternative commit sequence and explain why it is feasible.
+
+A single-commit strategy is valid only when independent assessment finds no meaningful and technically viable finer decomposition.
+
+Do not enforce arbitrary commit counts or artificial separation of cohesive changes.
+
+Include an explicit commit granularity assessment in the critique report, even when no findings are identified.
