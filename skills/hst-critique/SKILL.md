@@ -49,6 +49,8 @@ Assess the test design independently of the implementation design. Trace the ori
 
 Check for unnecessary implementation coupling, excessive mocking, unsuitable test types and missing prerequisites or actionable commands. Check Red coverage, technical justifications for TDD exceptions or manual substitutes, and verification of each logical commit. Report deficiencies through the existing findings and severity scale. Require material deficiencies to be corrected and reassessed through the plan revision loop before approval.
 
+For UI tasks, independently assess the plan against the applicable baseline under the shared [UI/UX Compliance policy](../../AGENTS.md#uiux-compliance). Identify omitted requirements and unjustified design deviations. Check whether the proposed rendered-interface and interaction verification can establish compliance. Ground findings in the baseline and evidence.
+
 ## Rules
 
 - Challenge decisions constructively using evidence.

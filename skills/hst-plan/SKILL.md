@@ -20,6 +20,7 @@ For a managed ticket, load the shared [adapter contract](../../backlog/README.md
 ## Workflow
 
 1. **Explore.** Read the target root's current `AGENTS.md` under the shared [project constraints rules](../../AGENTS.md#project-constraints), applicable nested instructions, relevant documentation, implementation, dependencies, and tests.
+   For UI tasks, identify and inspect the applicable requirements, design systems, visual references, and existing interface conventions under the shared [UI/UX Compliance policy](../../AGENTS.md#uiux-compliance).
 2. **Analyze.** Identify affected components, architectural implications, dependencies, risks, and edge cases.
 3. **Clarify.** Resolve ambiguities using repository evidence first. Ask the user only about material requirements, business rules, or decisions that cannot be inferred from existing context. Do not proceed with planning until blocking ambiguities are resolved.
 4. **Design.** Select the simplest suitable solution consistent with project architecture and requirements.
@@ -129,6 +130,8 @@ Apply the shared [automated testing policy](../../AGENTS.md#automated-testing). 
 Select suitable test types, files, fixtures and verification commands. Identify which scenarios must demonstrate Red before implementation and explain any TDD exception. Plan the minimum necessary testing infrastructure. Identify requirements that automation cannot meaningfully verify and justify any manual substitute, including what it can establish.
 
 Align scenarios and checks with the ordered implementation steps and Commit Strategy. Pair each logical change with its corresponding tests and verification. Include the strategy in the saved plan and user-visible presentation.
+
+For UI tasks, map applicable UI/UX requirements to implementation steps and observable verification criteria. Plan rendered-interface and interaction checks against the applicable baseline. Identify suitable tools, prerequisites, and foreseeable verification limitations before implementation.
 
 ## Commit Strategy
 

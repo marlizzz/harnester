@@ -20,6 +20,7 @@ Establish the task scope, acceptance criteria, project instructions, and changes
 1. **Explore.** Read the target root's current `AGENTS.md` under the shared [project constraints rules](../../AGENTS.md#project-constraints), applicable nested instructions, original requirements and acceptance criteria, the approved plan if available, and development execution evidence. Review test changes alongside the implementation diff.
 2. **Inspect.** Review the complete task or ticket diff, including new files, and each individual task commit. Identify the task's base and commits from the execution evidence and Git history. Trace affected behavior and dependencies where necessary.
 3. **Verify.** Confirm relevant required automated tests passed on the changes under review. Run them when passing evidence is missing, stale or inconclusive. Run static checks as needed to confirm findings. Apply the review boundary in the shared [environment and command execution rules](../../AGENTS.md#environment-and-command-execution) when preparing to run checks.
+   For UI tasks, apply the shared [UI/UX Compliance policy](../../AGENTS.md#uiux-compliance). Inspect the rendered interface against the original requirements and applicable baseline. Exercise affected interactions and component states where applicable.
 4. **Report.** Produce prioritized, evidence-based, actionable findings.
 
 ## Review criteria
@@ -47,7 +48,7 @@ Where useful and proportionate, run targeted tests independently or check that a
 ## Review rules
 
 - Base findings on evidence, not speculation or personal preferences.
-- Prioritize meaningful defects and risks over cosmetic issues.
+- Prioritize meaningful defects and risks over cosmetic issues. Assess explicit visual requirements under the shared UI/UX policy and report evidence-based visual or functional discrepancies with the expected and observed behavior.
 - Explain the impact and recommend a practical correction.
 - Avoid duplicate findings and unrelated pre-existing issues.
 - Do not modify the implementation.
@@ -64,7 +65,7 @@ Where useful and proportionate, run targeted tests independently or check that a
 
 - All relevant changes and review criteria have been assessed.
 - Findings are supported by evidence and classified by severity.
-- Approve only when the shared testing gate is met. Request changes for missing coverage or test failures that require a fix. Use Blocked when required verification cannot be established.
+- Approve only when the shared testing gate is met. Request changes for missing coverage or test failures that require a fix. Use Blocked when required verification, including required UI/UX verification, cannot be established. An absent design specification or unavailable verification tool is insufficient on its own to block approval. Use the applicable baseline and consider suitable alternative methods.
 - Verification limitations are documented.
 
 ## Output Format
@@ -113,7 +114,7 @@ Findings:
 - Impact: ...
 - Recommendation: ...
 
-## Verification Limitations
+## Verification Evidence and Limitations
 
-List checks run, results, and what remains unverified.
+List verification methods, results, supporting evidence, and what remains unverified.
 ```

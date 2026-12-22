@@ -88,6 +88,14 @@ Use manual checks to supplement automation. Substitute manual verification for a
 
 Before reporting success, verify that required tests exist and pass on the final changes. Report the commands and results, any justified manual substitutions, and missing, failing or unexecuted required tests. Unresolved required testing gaps block completion.
 
+## UI/UX Compliance
+
+Apply this policy only to tasks involving user interfaces. Treat approved UI/UX specifications, design systems, mockups, and visual references as authoritative within their applicable scope. Assess layout, styling, component placement, visual hierarchy, interactive behavior, component states, accessibility, and responsive behavior where applicable. Report deviations from explicit UI/UX requirements as compliance defects and classify them by actual impact using the stage's existing severity definitions.
+
+For changes affecting appearance or interactive behavior, verify the rendered interface. Code inspection and passing automated tests alone may leave visual requirements unverified. Choose methods suited to the application, available tools, and nature of the changes, in proportion to scope, complexity, and risk. Follow the shared automated testing and environment rules. Document the methods, results, evidence, and limitations, and claim compliance only for what the evidence establishes.
+
+When explicit UI/UX specifications and visual references are absent, use task requirements, acceptance criteria, existing interface conventions, and the established design system where available. Verify observable behavior, usability, layout integrity, and consistency with the existing interface where applicable. Proceed without a separate design specification. Ground findings in the applicable baseline and observable impact. Resolve minor design decisions using project conventions and escalate only material ambiguities that available evidence cannot resolve.
+
 ## Git commits
 
 Make each commit one cohesive logical change. Prefer incremental changes that can be verified with only their prerequisite commits in place. Feature or ticket scope and dependencies alone do not justify grouping distinct responsibilities. Combine them only when separating them would leave an inconsistent, broken, or unverifiable intermediate state. Document the concrete technical reason. Avoid artificial fragmentation and commit-count targets. Include the automated tests for changed behavior in the same commit as the behavior they verify. Follow project Git conventions and write concise, descriptive commit messages.
